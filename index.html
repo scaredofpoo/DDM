@@ -317,14 +317,14 @@
         An anti-flash Tampermonkey userscript that redacts personal info on stream with persistent storage, regex presets, autofill blur, and a panic hotkey.
       </p>
       <div class="badges">
-        <span class="badge accent">v2.5.2</span>
-        <span class="badge">Tampermonkey</span>
-        <span class="badge">document-start</span>
+        <span class="badge accent">v2.6.1</span>
+        <span class="badge">Chrome / Edge / Firefox</span>
+        <span class="badge">0ms Anti-Flash</span>
         <span class="badge">MIT License</span>
         <span class="badge">100% Local</span>
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href="https://raw.githubusercontent.com/scaredofpoo/DDM/main/ddm.user.js">Install in Tampermonkey</a>
+        <a class="btn btn-primary" href="https://github.com/scaredofpoo/DDM/releases/latest/download/ddm-extension.zip">Download Extension (.zip)</a>
         <a class="btn btn-secondary" href="./examples/test-page.html">Try Live Test Page</a>
         <a class="btn btn-secondary" href="https://github.com/scaredofpoo/DDM">View on GitHub</a>
       </div>
@@ -361,14 +361,17 @@
     </section>
 
     <section>
-      <h2>Quick Start</h2>
+      <h2>Quick Start (Browser Extension — Recommended)</h2>
       <ol class="steps">
-        <li>Install <a href="https://www.tampermonkey.net/">Tampermonkey</a> in your browser.</li>
-        <li>Click <a href="https://raw.githubusercontent.com/scaredofpoo/DDM/main/ddm.user.js"><strong>Install in Tampermonkey</strong></a> above.</li>
-        <li>Prepare a <code>config.txt</code> file off-stream (see <a href="https://github.com/scaredofpoo/DDM/blob/main/examples/config.example.txt"><code>config.example.txt</code></a>) with one phrase per line.</li>
-        <li>Open the Tampermonkey menu → <strong>Import Word List (.json / .txt)</strong> → choose your file.</li>
-        <li>Verify everything on the <a href="./examples/test-page.html">Live Test Page</a> (100% fake data).</li>
+        <li>Click <a href="https://github.com/scaredofpoo/DDM/releases/latest/download/ddm-extension.zip"><strong>Download Extension (.zip)</strong></a> and unzip it into a permanent folder (e.g. <code>ddm-extension</code>).</li>
+        <li><strong>Chrome / Edge / Brave:</strong> open <code>chrome://extensions</code> → enable <strong>Developer mode</strong> → click <strong>Load unpacked</strong> → select that folder.</li>
+        <li><strong>Firefox (109+):</strong> open <code>about:debugging#/runtime/this-firefox</code> → click <strong>Load Temporary Add-on...</strong> → select <code>manifest.json</code>.</li>
+        <li>Click the <strong>DDM toolbar icon</strong> → <strong>Import List</strong> and choose your <code>config.txt</code> off-stream (see <a href="https://github.com/scaredofpoo/DDM/blob/main/examples/config.example.txt"><code>config.example.txt</code></a>).</li>
+        <li>Verify on the <a href="./examples/test-page.html">Live Test Page</a> (100% fake data).</li>
       </ol>
+      <p style="margin:0.75rem 0 0;font-size:0.86rem;color:var(--muted);">
+        Prefer a userscript? You can also install <a href="https://raw.githubusercontent.com/scaredofpoo/DDM/main/ddm.user.js"><code>ddm.user.js</code></a> in Tampermonkey / Violentmonkey. To keep your config when updating the extension, unzip over the same folder and click <strong>Reload (↻)</strong>.
+      </p>
     </section>
 
     <section>
