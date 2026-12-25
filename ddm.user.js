@@ -1,8 +1,14 @@
 // ==UserScript==
 // @name         DontDoxMe (DDM) — Anti-Flash PII Redactor
-// @namespace    http://tampermonkey.net/
-// @version      2.2
-// @description  Anti-flash PII redaction with persistent storage, cross-tab sync, regex presets, autofill/input blur, contenteditable safety, allowlist, and panic blur hotkey.
+// @namespace    https://github.com/scaredofpoo/DDM
+// @version      2.3
+// @description  Anti-flash PII redaction with persistent storage, cross-tab sync, regex presets, autofill/input blur, contenteditable safety, allowlist, self-check, and panic blur hotkey.
+// @author       scaredofpoo
+// @homepageURL  https://github.com/scaredofpoo/DDM
+// @supportURL   https://github.com/scaredofpoo/DDM/issues
+// @updateURL    https://raw.githubusercontent.com/scaredofpoo/DDM/main/ddm.user.js
+// @downloadURL  https://raw.githubusercontent.com/scaredofpoo/DDM/main/ddm.user.js
+// @icon         https://raw.githubusercontent.com/scaredofpoo/DDM/main/assets/logo.svg
 // @match        *://*/*
 // @run-at       document-start
 // @grant        GM_getValue
@@ -255,7 +261,7 @@
         ].join(';');
 
         const pill = document.createElement('div');
-        pill.textContent = 'PANIC BLUR ON (Ctrl+Shift+B to clear)';
+        pill.textContent = 'PANIC BLUR ON (Alt+Shift+P to clear)';
         pill.style.cssText = [
             'background:#1a1a22',
             'color:#fff',
@@ -500,7 +506,10 @@
                         return;
                     }
                 } else {
-                    words = raw.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+                    words = raw
+                        .split(/\r?\n/)
+                        .map((line) => line.trim())
+                        .filter((line) => line && !line.startsWith('#'));
                 }
                 bannerDismissed = false;
                 GM_setValue(STORAGE_KEY, words);
@@ -538,6 +547,25 @@
             reapplyAll();
             alert(`Allowlisted ${host}. Reload the tab to restore any text already redacted on this page.`);
         }
+    }
+
+    function runSelfCheck() {
+        const host = getHost() || '(local page)';
+        const activePresets = Object.entries(PRESET_DEFS)
+            .filter(([key]) => presets[key])
+            .map(([, def]) => def.label.replace('Auto-Redact ', ''));
+        const statusLines = [
+            `DDM v2.3 Self-Check`,
+            `──────────────────────────`,
+            `Custom entries saved: ${getSavedWords().length}`,
+            `Auto-redact presets: ${activePresets.length ? activePresets.join(', ') : 'None'}`,
+            `Replacement style: ${blockMode ? '████ Blocks' : '[REDACTED]'}`,
+            `Sensitive field blur: ${blurSensitiveFields ? 'ON' : 'OFF'}`,
+            `Current site (${host}): ${isSiteAllowlisted() ? 'ALLOWLISTED (paused)' : 'PROTECTED'}`,
+            `Observer active: ${observerActive ? 'YES' : 'NO'}`,
+            `Panic blur: ${panicActive ? 'ON' : 'OFF'} [Alt+Shift+P]`
+        ];
+        alert(statusLines.join('\n'));
     }
 
     function refreshMenu() {
@@ -594,7 +622,8 @@
             );
         }
 
-        register(`Panic Blur (${panicActive ? 'ON' : 'OFF'}) [Ctrl+Shift+B]`, togglePanicBlur);
+        register(`Panic Blur (${panicActive ? 'ON' : 'OFF'}) [Alt+Shift+P]`, togglePanicBlur);
+        register('Run Self-Check', runSelfCheck);
     }
 
     // Cross-tab live sync
@@ -609,7 +638,7 @@
 
     // Global listeners
     document.addEventListener('keydown', (e) => {
-        if (e.ctrlKey && e.shiftKey && e.code === 'KeyB') {
+        if (e.altKey && e.shiftKey && e.code === 'KeyP') {
             e.preventDefault();
             e.stopPropagation();
             togglePanicBlur();

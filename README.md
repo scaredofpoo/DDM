@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.2-blue" alt="Version 2.2" />
+  <img src="https://img.shields.io/badge/version-2.3-blue" alt="Version 2.3" />
   <img src="https://img.shields.io/badge/Tampermonkey-compatible-00485B" alt="Tampermonkey Compatible" />
   <img src="https://img.shields.io/badge/run--at-document--start-brightgreen" alt="Runs at document-start" />
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License" />
@@ -35,7 +35,8 @@ A fast, privacy-focused Tampermonkey userscript for **streamers and screen-share
 | **Open Shadow DOM coverage** | Patches `attachShadow` so web components and modern widgets are observed too. |
 | **Two replacement styles** | Switch between `[REDACTED]` and same-length `████` blocks (capped at 40 characters) to reduce layout shifts. |
 | **Per-site allowlist** | Quickly disable/re-enable redaction for specific domains from the Tampermonkey menu. |
-| **Panic blur hotkey** | Press **`Ctrl + Shift + B`** at any time to blur the entire viewport instantly. |
+| **Panic blur hotkey** | Press **`Alt + Shift + P`** (or use the menu item) at any time to blur the entire viewport instantly. |
+| **Auto-updates & self-check** | Supports Tampermonkey auto-updates (`@updateURL`/`@downloadURL`), displays the DDM icon, and includes a stream-safe **Run Self-Check** menu dialog. |
 | **Stream-safe UI** | Menu actions never display your saved words — only the entry count — and exports default to a generic `config.json` filename. |
 | **Empty-list warning** | Displays a small dismissible warning pill if 0 custom words and 0 presets are active, preventing false confidence. |
 
@@ -64,7 +65,8 @@ Click the **Tampermonkey toolbar icon** on any webpage to access all controls:
 - **Sensitive Field Blur** — Toggle automatic CSS blurring of `email`/`tel`/address/autofill inputs.
 - **Auto-Redact Emails / IPv4 / Phones** — Optional built-in regex presets (all `OFF` by default).
 - **Allowlist \<domain\>** — Exclude or re-enable the current site.
-- **Panic Blur [Ctrl+Shift+B]** — Toggle a full-viewport blur overlay.
+- **Panic Blur [Alt+Shift+P]** — Toggle a full-viewport blur overlay (also bound to `Alt + Shift + P`).
+- **Run Self-Check** — Stream-safe status dialog confirming rule count, presets, allowlist state, and observer status.
 
 ---
 
@@ -74,9 +76,10 @@ Click the **Tampermonkey toolbar icon** on any webpage to access all controls:
 DDM/
 ├── assets/
 │   └── logo.svg                   # DDM Lock Buddy logo
-├── ddm.user.js                    # Main Tampermonkey userscript (v2.2)
+├── ddm.user.js                    # Main Tampermonkey userscript (v2.3)
 ├── README.md                      # Project overview & quick start
 ├── USER_GUIDE.md                  # Full setup guide, tips, & troubleshooting
+├── CHANGELOG.md                   # Release history
 ├── examples/
 │   ├── config.example.txt         # Sample newline-separated word list
 │   └── config.example.json        # Sample JSON array word list
@@ -92,7 +95,7 @@ Because this script runs inside the webpage DOM, it **cannot** hide:
 
 - **Native browser autofill popups** (rendered outside the webpage DOM by the browser)
 - **Address bar / URLs** (e.g., query parameters like `?email=...`)
-- **Images, PDFs, `<canvas>`, or maps** (use `Ctrl + Shift + B` panic blur!)
+- **Images, PDFs, `<canvas>`, or maps** (use `Alt + Shift + P` panic blur or the menu toggle!)
 - **Closed Shadow DOM** components (`mode: "closed"`)
 - **OS desktop notifications**
 - **The Tampermonkey code editor or OS file picker** (always configure off-stream)
@@ -111,5 +114,5 @@ See the **[Pre-Stream Safety Checklist](./USER_GUIDE.md#pre-stream-safety-checkl
 
 ## License
 
-Released under the [MIT License](./LICENSE).
+Released under the [MIT License](./LICENSE). See [CHANGELOG.md](./CHANGELOG.md) for release notes.
 

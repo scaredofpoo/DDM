@@ -1,6 +1,6 @@
 # User Guide — DontDoxMe (DDM)
 
-This guide walks through installing, configuring, and safely using **DontDoxMe (DDM) v2.2** for live streaming or screen sharing.
+This guide walks through installing, configuring, and safely using **DontDoxMe (DDM) v2.3** for live streaming or screen sharing.
 
 ---
 
@@ -26,7 +26,7 @@ This guide walks through installing, configuring, and safely using **DontDoxMe (
 For maximum safety, consider creating a **dedicated streaming browser profile** with:
 - Saved addresses, emails, and payment methods **turned off**
 - Browser notifications **muted / disabled**
-- Bookmarks bar **hidden** (`Ctrl + Shift + B` in Chrome/Edge conflicts with our panic blur? See [Using the Panic Blur Hotkey](#using-the-panic-blur-hotkey) below!)
+- Bookmarks bar **hidden** (good habit before going live)
 
 ---
 
@@ -78,6 +78,7 @@ you@example.com
 - **Include common variations:** Sites format addresses differently (e.g., `"123 Main St"`, `"123 Main Street"`, `"Main St"`, and your zip code separately).
 - **Special characters are safe:** Emails (`john.doe+1@gmail.com`), periods (`St. Louis`), and phone punctuation (`+1 (555) 123-4567`) are automatically escaped.
 - **Spaces are flexible:** Multi-word phrases automatically match regular spaces, double spaces, `&nbsp;`, and line breaks.
+- **Comments are supported:** Lines starting with `#` in `.txt` files are automatically ignored when importing.
 - **Watch out for short/common words:** Avoid adding very short strings (like `"12"` or `"St"`) on their own — they could redact unrelated text across every website.
 
 ---
@@ -118,17 +119,18 @@ Your word list is stored inside **Tampermonkey's extension storage**, completely
 | **Auto-Redact IPv4: ON / OFF** | Built-in regex preset that redacts IPv4 addresses (e.g., `203.0.113.42`). |
 | **Auto-Redact Phones: ON / OFF** | Built-in regex preset that redacts common formatted phone numbers. |
 | **Allowlist \<domain\> / Re-enable on \<domain\>** | Skips redaction and blurring on the current site. Reload after allowlisting to restore already-redacted text. |
-| **Panic Blur (ON/OFF) [Ctrl+Shift+B]** | Toggles a full-page blur overlay. |
+| **Panic Blur (ON/OFF) [Alt+Shift+P]** | Toggles a full-page blur overlay. Can also be triggered via **`Alt + Shift + P`**. |
+| **Run Self-Check** | Opens a stream-safe status summary (rule count, active presets, allowlist state, observer status — never prints saved words). |
 
 ---
 
 ## Using the Panic Blur Hotkey
 
-Press **`Ctrl + Shift + B`** at any time to immediately blur the entire webpage viewport. Press **`Ctrl + Shift + B`** again to clear it.
+Press **`Alt + Shift + P`** at any time — or click **Panic Blur** in the Tampermonkey menu — to immediately blur the entire webpage viewport. Trigger it again to clear the blur.
 
 Use this whenever something appears that text redaction **cannot** catch — like a Google Map, shipping label PDF, screenshot/image, or unexpected popup.
 
-> **Note for Chrome/Edge users:** `Ctrl + Shift + B` is also the default shortcut to toggle the bookmarks bar. In this script, the key handler calls `preventDefault()` on regular web pages, so it triggers Panic Blur there — if you prefer a different hotkey, change `e.code === 'KeyB'` near the bottom of `ddm.user.js`.
+> **Customizing the hotkey:** `Alt + Shift + P` avoids common browser shortcuts like `Ctrl + Shift + B` (bookmarks bar). If you prefer another key combination, change the `e.altKey && e.shiftKey && e.code === 'KeyP'` check near the bottom of `ddm.user.js`.
 
 ---
 
@@ -161,7 +163,7 @@ Allowlisting a parent domain (like `example.com`) also covers subdomains (like `
 - [ ] Test on a harmless page containing one of your dummy words (or your email settings page off-stream).
 - [ ] Keep **browser autofill disabled** on your streaming profile (scripts cannot hide native browser autofill dropdowns).
 - [ ] Watch out for **URLs / address bar** parameters when clicking links from emails or checkout pages.
-- [ ] Keep **`Ctrl + Shift + B`** in mind for images, maps, and PDFs.
+- [ ] Keep **`Alt + Shift + P`** (or the **Panic Blur** menu item) in mind for images, maps, and PDFs.
 
 ---
 

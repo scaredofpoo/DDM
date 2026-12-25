@@ -1,0 +1,30 @@
+# Changelog
+
+All notable changes to **DontDoxMe (DDM)** are documented here.
+
+## [2.3] — 2026-12-25
+
+### Added
+- **Tampermonkey auto-update headers** (`@updateURL`, `@downloadURL`, `@homepageURL`, `@supportURL`) and **DDM Lock Buddy `@icon`**.
+- **Run Self-Check** menu item showing stream-safe diagnostics (entry count, active presets, replacement style, allowlist state, observer status, panic blur state) without ever revealing saved words.
+- **Changelog** (`CHANGELOG.md`).
+
+### Changed
+- Changed default **Panic Blur** hotkey from `Ctrl + Shift + B` (conflicts with Chrome/Edge bookmarks bar) to **`Alt + Shift + P`**. Still available directly from the Tampermonkey menu.
+
+### Fixed
+- **`.txt` import bug:** Lines starting with `#` are now properly ignored as comments instead of being imported as redaction rules.
+
+## [2.2] — 2026-12-25
+
+### Added
+- Rebranded to **DontDoxMe (DDM)** with custom SVG Lock Buddy logo (`assets/logo.svg`).
+- Persistent word-list storage via `GM_getValue` / `GM_setValue` with `.json` and `.txt` import/export.
+- Cross-tab live sync via `GM_addValueChangeListener`.
+- Toggleable auto-redaction presets for **Emails**, **IPv4**, and **Phone numbers**.
+- Automatic CSS blurring for `email`, `tel`, address `autocomplete`, and `:autofill` inputs without breaking form submission.
+- `contenteditable` protection (blurs instead of mutating text nodes).
+- Replacement style toggle (`[REDACTED]` vs. `████` blocks).
+- Per-site allowlist and empty-list warning pill.
+- Panic blur overlay and synced menu labels (`GM_unregisterMenuCommand`).
+- Full `README.md`, `USER_GUIDE.md`, and example config files.
