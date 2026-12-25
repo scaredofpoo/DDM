@@ -2,6 +2,11 @@
 
 All notable changes to **DontDoxMe (DDM)** are documented here.
 
+## [2.6.1] — 2026-12-25
+
+### Fixed
+- **Zero-millisecond default-hidden anti-flash curtain (`extension/blur.css`):** Inverted the curtain rule to `html:not([data-ddm-ready="1"]) body { visibility: hidden !important; }`. Because static `blur.css` applies before first paint without waiting for `content.js`, unredacted text can never flash even for a single millisecond.
+
 ## [2.6.0] — 2026-12-25
 
 ### Added

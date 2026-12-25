@@ -1,5 +1,5 @@
-/* Applied synchronously by the browser before first paint (0ms anti-flash) */
-html[data-ddm-loading="1"] body {
+/* Hidden by DEFAULT at literal 0ms before first paint — revealed only after content.js finishes redacting */
+html:not([data-ddm-ready="1"]) body {
   visibility: hidden !important;
 }
 

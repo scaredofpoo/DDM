@@ -5,28 +5,24 @@
     const BOOT_READY_STATE = document.readyState;
     const BOOT_TIMING_MS = typeof performance !== 'undefined' ? Math.round(performance.now()) : null;
 
-    // Immediately raise the anti-flash curtain synchronously before storage resolves
+    // Failsafe: body starts hidden by blur.css until data-ddm-ready="1" is set
     let curtainTimer = null;
-    function raiseCurtain() {
-        if (!document.documentElement) return;
-        document.documentElement.setAttribute('data-ddm-loading', '1');
-        if (curtainTimer) clearTimeout(curtainTimer);
-        curtainTimer = setTimeout(lowerCurtain, 1500);
-    }
-
-    function lowerCurtain() {
+    function markReady() {
         if (curtainTimer) {
             clearTimeout(curtainTimer);
             curtainTimer = null;
         }
         if (document.documentElement) {
-            document.documentElement.removeAttribute('data-ddm-loading');
+            document.documentElement.setAttribute('data-ddm-ready', '1');
         }
     }
 
-    if (document.readyState === 'loading') {
-        raiseCurtain();
+    function armCurtainFailsafe() {
+        if (curtainTimer) clearTimeout(curtainTimer);
+        curtainTimer = setTimeout(markReady, 1500);
     }
+
+    armCurtainFailsafe();
 
     // Storage keys
     const STORAGE_KEYS = {
@@ -436,7 +432,7 @@
         if (isSiteAllowlisted()) {
             stopObserving();
             clearInlineBlurs();
-            lowerCurtain();
+            markReady();
         } else {
             startObserving();
             if (document.documentElement) {
@@ -444,7 +440,7 @@
                 sweepInputs(document);
             }
             if (document.readyState !== 'loading') {
-                lowerCurtain();
+                markReady();
             }
         }
 
@@ -510,18 +506,19 @@
         if (configLoaded && !isSiteAllowlisted()) {
             walkAndCensor(document.documentElement);
             sweepInputs(document);
-            lowerCurtain();
+            markReady();
         } else if (configLoaded && isSiteAllowlisted()) {
-            lowerCurtain();
+            markReady();
         }
         updateEmptyWarningBanner();
     }, { once: true });
 
     window.addEventListener('load', () => {
         if (configLoaded && !isSiteAllowlisted()) {
+            walkAndCensor(document.documentElement);
             sweepInputs(document);
         }
-        lowerCurtain();
+        markReady();
     }, { once: true });
 
     window.addEventListener('pageshow', (e) => {

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "DontDoxMe (DDM) — Anti-Flash PII Redactor",
   "short_name": "DDM",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "description": "True 0ms anti-flash PII redaction for streamers: custom word lists, IPv4/email/phone presets, autofill blur, and panic blur hotkey.",
   "permissions": ["storage", "activeTab"],
   "host_permissions": ["<all_urls>"],
