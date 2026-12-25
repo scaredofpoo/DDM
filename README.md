@@ -1,0 +1,103 @@
+# Universal PII Censor (Anti-Flash)
+
+![Version](https://img.shields.io/badge/version-2.2-blue)
+![Userscript](https://img.shields.io/badge/Tampermonkey-compatible-00485B)
+![Runs At](https://img.shields.io/badge/run--at-document--start-brightgreen)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+A fast, privacy-focused Tampermonkey userscript for **streamers and screen-sharers** that redacts personal information (emails, addresses, cities, zip codes, phone numbers, and custom phrases) across websites **without flashing** sensitive text on screen.
+
+> **New to userscripts?** Jump straight to the step-by-step **[User Guide](./USER_GUIDE.md)**.
+
+---
+
+## Features
+
+| Feature | What it does |
+| :--- | :--- |
+| **Anti-flash (`document-start`)** | Redacts text, attributes, and nodes as the page builds via `MutationObserver` before paint. |
+| **Persistent external word list** | Import a `.txt` or `.json` file into Tampermonkey storage so **script updates never wipe your list**. |
+| **Cross-tab live sync** | Importing words or toggling settings in one tab updates every other open tab immediately. |
+| **Smart regex matching** | Escapes special characters (`.`, `+`, `(`, `)`, `@`), matches longest phrases first, and handles `&nbsp;` / double spaces / line breaks. |
+| **Optional auto-redaction presets** | Toggle built-in rules for **emails**, **IPv4 addresses**, and **phone numbers** right from the menu. |
+| **Input & autofill blurring** | CSS-blurs `email`, `tel`, address `autocomplete`, and `:autofill` fields **without breaking logins or form submissions**. |
+| **`contenteditable` safety** | Blurs matching rich-text editors (Gmail, Notion, Discord web) instead of mutating text nodes, keeping drafts and cursors intact. |
+| **Open Shadow DOM coverage** | Patches `attachShadow` so web components and modern widgets are observed too. |
+| **Two replacement styles** | Switch between `[REDACTED]` and same-length `████` blocks (capped at 40 characters) to reduce layout shifts. |
+| **Per-site allowlist** | Quickly disable/re-enable redaction for specific domains from the Tampermonkey menu. |
+| **Panic blur hotkey** | Press **`Ctrl + Shift + B`** at any time to blur the entire viewport instantly. |
+| **Stream-safe UI** | Menu actions never display your saved words — only the entry count — and exports default to a generic `config.json` filename. |
+| **Empty-list warning** | Displays a small dismissible warning pill if 0 custom words and 0 presets are active, preventing false confidence. |
+
+---
+
+## Quick Start
+
+1. Install **[Tampermonkey](https://www.tampermonkey.net/)** in your browser.
+2. Install [`universal-pii-censor.user.js`](https://raw.githubusercontent.com/scaredofpoo/universal-pii-censor/main/universal-pii-censor.user.js) (or copy the contents of [`universal-pii-censor.user.js`](./universal-pii-censor.user.js) into a new Tampermonkey script).
+3. Copy [`examples/config.example.txt`](./examples/config.example.txt) to `config.txt` and add your sensitive words/phrases (one per line).
+4. Click the **Tampermonkey icon → Import Word List (.json / .txt)** and select your file.
+5. Verify the menu shows your saved entry count (e.g., `Saved Entries: 7`).
+
+> **Tip:** Never commit your real `config.txt` or `config.json` to Git. Both filenames are already excluded in [`.gitignore`](./.gitignore).
+
+---
+
+## Menu Controls
+
+Click the **Tampermonkey toolbar icon** on any webpage to access all controls:
+
+- **Import Word List (.json / .txt)** — Load words into persistent extension storage.
+- **Export Word List (config.json)** — Save a backup of your current list.
+- **Saved Entries: N** — Shows how many custom entries are stored (never reveals them).
+- **Replacement Style** — Toggle between `[REDACTED]` and `████ Blocks`.
+- **Sensitive Field Blur** — Toggle automatic CSS blurring of `email`/`tel`/address/autofill inputs.
+- **Auto-Redact Emails / IPv4 / Phones** — Optional built-in regex presets (all `OFF` by default).
+- **Allowlist \<domain\>** — Exclude or re-enable the current site.
+- **Panic Blur [Ctrl+Shift+B]** — Toggle a full-viewport blur overlay.
+
+---
+
+## Repository Structure
+
+```text
+universal-pii-censor/
+├── universal-pii-censor.user.js   # Main Tampermonkey userscript (v2.2)
+├── README.md                      # Project overview & quick start
+├── USER_GUIDE.md                  # Full setup guide, tips, & troubleshooting
+├── examples/
+│   ├── config.example.txt         # Sample newline-separated word list
+│   └── config.example.json        # Sample JSON array word list
+├── LICENSE                        # MIT License
+└── .gitignore                     # Keeps personal config files out of Git
+```
+
+---
+
+## Known Limitations (Important for Streamers)
+
+Because this script runs inside the webpage DOM, it **cannot** hide:
+
+- **Native browser autofill popups** (rendered outside the webpage DOM by the browser)
+- **Address bar / URLs** (e.g., query parameters like `?email=...`)
+- **Images, PDFs, `<canvas>`, or maps** (use `Ctrl + Shift + B` panic blur!)
+- **Closed Shadow DOM** components (`mode: "closed"`)
+- **OS desktop notifications**
+- **The Tampermonkey code editor or OS file picker** (always configure off-stream)
+
+See the **[Pre-Stream Safety Checklist](./USER_GUIDE.md#pre-stream-safety-checklist)** in the User Guide for recommended browser settings.
+
+---
+
+## Privacy
+
+- **100% local:** No data is ever sent to external servers. All rules live in your browser's Tampermonkey storage.
+- **No console leaks:** The script never prints or alerts your saved words.
+- **Zero external dependencies:** Uses only standard Web APIs and built-in Tampermonkey `GM_*` APIs.
+
+---
+
+## License
+
+Released under the [MIT License](./LICENSE).
+
