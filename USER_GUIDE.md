@@ -1,6 +1,6 @@
-# User Guide — Universal PII Censor (Anti-Flash)
+# User Guide — DontDoxMe (DDM)
 
-This guide walks through installing, configuring, and safely using **Universal PII Censor v2.2** for live streaming or screen sharing.
+This guide walks through installing, configuring, and safely using **DontDoxMe (DDM) v2.2** for live streaming or screen sharing.
 
 ---
 
@@ -167,7 +167,7 @@ Allowlisting a parent domain (like `example.com`) also covers subdomains (like `
 
 ## Troubleshooting & FAQ
 
-### Why do I see a yellow "PII Censor: 0 rules active" badge?
+### Why do I see a yellow "DDM: 0 rules active" badge?
 You haven't imported a word list yet and all built-in regex presets are turned off. Import your `config.txt`/`config.json` or enable a preset from the Tampermonkey menu, and the badge disappears automatically.
 
 ### The script didn't run on a page!

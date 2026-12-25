@@ -1,9 +1,19 @@
-# Universal PII Censor (Anti-Flash)
+<p align="center">
+  <img src="./assets/logo.svg" alt="DDM — DontDoxMe Logo" width="170" />
+</p>
 
-![Version](https://img.shields.io/badge/version-2.2-blue)
-![Userscript](https://img.shields.io/badge/Tampermonkey-compatible-00485B)
-![Runs At](https://img.shields.io/badge/run--at-document--start-brightgreen)
-![License](https://img.shields.io/badge/license-MIT-green)
+<h1 align="center">DontDoxMe (DDM)</h1>
+
+<p align="center">
+  <strong>Anti-Flash PII Redactor for Streamers</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-2.2-blue" alt="Version 2.2" />
+  <img src="https://img.shields.io/badge/Tampermonkey-compatible-00485B" alt="Tampermonkey Compatible" />
+  <img src="https://img.shields.io/badge/run--at-document--start-brightgreen" alt="Runs at document-start" />
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License" />
+</p>
 
 A fast, privacy-focused Tampermonkey userscript for **streamers and screen-sharers** that redacts personal information (emails, addresses, cities, zip codes, phone numbers, and custom phrases) across websites **without flashing** sensitive text on screen.
 
@@ -62,6 +72,8 @@ Click the **Tampermonkey toolbar icon** on any webpage to access all controls:
 
 ```text
 universal-pii-censor/
+├── assets/
+│   └── logo.svg                   # DDM Lock Buddy logo
 ├── universal-pii-censor.user.js   # Main Tampermonkey userscript (v2.2)
 ├── README.md                      # Project overview & quick start
 ├── USER_GUIDE.md                  # Full setup guide, tips, & troubleshooting

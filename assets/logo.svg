@@ -1,0 +1,25 @@
+<svg viewBox="0 0 220 205" width="220" height="205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DDM — DontDoxMe Logo">
+  <!-- White die-cut sticker backing -->
+  <g stroke="#ffffff" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M74 78 V52 A36 36 0 0 1 146 52 V78"/>
+    <rect x="44" y="76" width="132" height="92" rx="22" fill="#ffffff"/>
+  </g>
+  <!-- Padlock shackle -->
+  <path d="M74 82 V52 A36 36 0 0 1 146 52 V82" fill="none" stroke="#94a3b8" stroke-width="14" stroke-linecap="round"/>
+  <path d="M74 82 V52 A36 36 0 0 1 146 52 V82" fill="none" stroke="#18181b" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Padlock body -->
+  <rect x="44" y="76" width="132" height="92" rx="22" fill="#2dd4bf" stroke="#18181b" stroke-width="4"/>
+  <!-- Sneaky peeking eyes above bar -->
+  <circle cx="86" cy="98" r="8" fill="#ffffff" stroke="#18181b" stroke-width="2.5"/>
+  <circle cx="134" cy="98" r="8" fill="#ffffff" stroke="#18181b" stroke-width="2.5"/>
+  <circle cx="88" cy="99" r="3.5" fill="#18181b"/>
+  <circle cx="136" cy="99" r="3.5" fill="#18181b"/>
+  <!-- DDM censor bar -->
+  <g transform="rotate(-3 110 130)">
+    <rect x="34" y="108" width="152" height="40" rx="8" fill="#09090b" stroke="#00e5b0" stroke-width="3.5"/>
+    <text x="110" y="138" text-anchor="middle" fill="#00e5b0" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="30" font-weight="900" letter-spacing="3">DDM</text>
+  </g>
+  <!-- Subtitle pill (readable on both light & dark GitHub themes) -->
+  <rect x="52" y="178" width="116" height="20" rx="10" fill="#18181b"/>
+  <text x="110" y="192" text-anchor="middle" fill="#00e5b0" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10.5" font-weight="800" letter-spacing="1.6">DONT DOX ME</text>
+</svg>

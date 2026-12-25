@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         Universal PII Censor (Anti-Flash)
+// @name         DontDoxMe (DDM) — Anti-Flash PII Redactor
 // @namespace    http://tampermonkey.net/
 // @version      2.2
 // @description  Anti-flash PII redaction with persistent storage, cross-tab sync, regex presets, autofill/input blur, contenteditable safety, allowlist, and panic blur hotkey.
@@ -206,7 +206,7 @@
         ].join(';');
 
         const label = document.createElement('span');
-        label.textContent = 'PII Censor: 0 rules active (import list or enable presets)';
+        label.textContent = 'DDM: 0 rules active (import list or enable presets)';
 
         const btn = document.createElement('button');
         btn.type = 'button';
