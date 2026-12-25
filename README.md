@@ -44,7 +44,7 @@ A fast, privacy-focused Tampermonkey userscript for **streamers and screen-share
 ## Quick Start
 
 1. Install **[Tampermonkey](https://www.tampermonkey.net/)** in your browser.
-2. Install [`universal-pii-censor.user.js`](https://raw.githubusercontent.com/scaredofpoo/universal-pii-censor/main/universal-pii-censor.user.js) (or copy the contents of [`universal-pii-censor.user.js`](./universal-pii-censor.user.js) into a new Tampermonkey script).
+2. Install [`universal-pii-censor.user.js`](https://raw.githubusercontent.com/scaredofpoo/DDM/main/universal-pii-censor.user.js) (or copy the contents of [`universal-pii-censor.user.js`](./universal-pii-censor.user.js) into a new Tampermonkey script).
 3. Copy [`examples/config.example.txt`](./examples/config.example.txt) to `config.txt` and add your sensitive words/phrases (one per line).
 4. Click the **Tampermonkey icon → Import Word List (.json / .txt)** and select your file.
 5. Verify the menu shows your saved entry count (e.g., `Saved Entries: 7`).
@@ -71,7 +71,7 @@ Click the **Tampermonkey toolbar icon** on any webpage to access all controls:
 ## Repository Structure
 
 ```text
-universal-pii-censor/
+DDM/
 ├── assets/
 │   └── logo.svg                   # DDM Lock Buddy logo
 ├── universal-pii-censor.user.js   # Main Tampermonkey userscript (v2.2)
