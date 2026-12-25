@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "DontDoxMe (DDM) — Anti-Flash PII Redactor",
+  "short_name": "DDM",
+  "version": "2.6.0",
+  "description": "True 0ms anti-flash PII redaction for streamers: custom word lists, IPv4/email/phone presets, autofill blur, and panic blur hotkey.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "DontDoxMe (DDM)",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["blur.css"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ddm@scaredofpoo.github.io",
+      "strict_min_version": "109.0"
+    }
+  }
+}

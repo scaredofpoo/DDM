@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DDM</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #00e5b0;
+      --accent-dark: #09090b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      width: 300px;
+      margin: 0;
+      padding: 12px;
+      background: var(--bg);
+      color: var(--text);
+      font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    header img { width: 28px; height: 28px; }
+    header h1 { margin: 0; font-size: 15px; font-weight: 800; }
+    header .sub { font-size: 11px; color: var(--muted); }
+    .status {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .status strong { color: var(--accent); }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    button {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: 600 12px inherit;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    button.primary {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+    .toggles {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    label.toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+    .msg {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--accent);
+      min-height: 15px;
+      text-align: center;
+    }
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="DDM" />
+    <div>
+      <h1>DontDoxMe (DDM)</h1>
+      <div class="sub">v2.6.0 · Anti-Flash Extension</div>
+    </div>
+  </header>
+
+  <div class="status" id="status-box">
+    Saved entries: <strong id="entry-count">0</strong><br />
+    Injected at: <strong id="boot-info">—</strong>
+  </div>
+
+  <div class="btn-row">
+    <button type="button" class="primary" id="import-btn">Import List</button>
+    <button type="button" id="export-btn">Export JSON</button>
+  </div>
+  <input type="file" id="file-input" accept=".txt,.json" style="display:none;" />
+
+  <div class="toggles">
+    <label class="toggle">
+      <span>Sensitive Field Blur</span>
+      <input type="checkbox" id="opt-blur" />
+    </label>
+    <label class="toggle">
+      <span>Use ████ Block Mode</span>
+      <input type="checkbox" id="opt-block" />
+    </label>
+    <label class="toggle">
+      <span>Auto-Redact IPv4</span>
+      <input type="checkbox" id="opt-ipv4" />
+    </label>
+    <label class="toggle">
+      <span>Auto-Redact Emails</span>
+      <input type="checkbox" id="opt-emails" />
+    </label>
+    <label class="toggle">
+      <span>Auto-Redact Phones</span>
+      <input type="checkbox" id="opt-phones" />
+    </label>
+  </div>
+
+  <div class="stack">
+    <button type="button" id="allowlist-btn">Allowlist Current Site</button>
+    <button type="button" id="panic-btn">Toggle Panic Blur (Alt+Shift+P)</button>
+  </div>
+
+  <div class="msg" id="msg"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -2,6 +2,15 @@
 
 All notable changes to **DontDoxMe (DDM)** are documented here.
 
+## [2.6.0] — 2026-12-25
+
+### Added
+- **Cross-browser MV3 Extension (`extension/`):** Works in **Chrome, Edge, Brave, and Firefox 109+**.
+  - Static `blur.css` injected before the first pixel paints (**true 0ms anti-flash**, no Tampermonkey MV3 service-worker delay).
+  - Synchronous anti-flash curtain at `document_start` while `chrome.storage.local` loads.
+  - Dark-mode toolbar popup (`popup.html` / `popup.js`) with Import (merge/replace, `#` comments, `re:` regex), Export, live preset toggles, replacement style toggle, per-site allowlist, Panic Blur button, and injection timing readout.
+  - Custom generated PNG icons (`16`, `48`, `128`).
+
 ## [2.5.2] — 2026-12-25
 
 ### Added

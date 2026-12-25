@@ -54,8 +54,19 @@ A fast, privacy-focused Tampermonkey userscript for **streamers and screen-share
 
 ## Quick Start
 
-1. Install **[Tampermonkey](https://www.tampermonkey.net/)** in your browser.
-2. Install [`ddm.user.js`](https://raw.githubusercontent.com/scaredofpoo/DDM/main/ddm.user.js) (or copy the contents of [`ddm.user.js`](./ddm.user.js) into a new Tampermonkey script).
+### Option A: Browser Extension — Chrome, Edge, Brave & Firefox *(Recommended for true 0ms anti-flash)*
+
+Uses a static `manifest.json` `blur.css` + `document_start` content script so fields blur **before the first pixel paints** — no Tampermonkey service-worker delay, and no default blacklist blocking PayPal/Stripe.
+
+- **Chrome / Edge / Brave:** Open `chrome://extensions` → enable **Developer mode** → click **Load unpacked** → select the [`extension/`](./extension) folder.
+- **Firefox (109+):** Open `about:debugging#/runtime/this-firefox` → click **Load Temporary Add-on...** → select [`extension/manifest.json`](./extension/manifest.json).
+
+Click the **DDM toolbar icon** to import your word list, toggle presets (**IPv4** is `ON` by default), or check injection timing.
+
+### Option B: Tampermonkey Userscript
+
+1. Install **[Tampermonkey](https://www.tampermonkey.net/)** (or **[Violentmonkey](https://violentmonkey.github.io/)**).
+2. Install [`ddm.user.js`](https://raw.githubusercontent.com/scaredofpoo/DDM/main/ddm.user.js) (or copy the contents of [`ddm.user.js`](./ddm.user.js) into a new script).
 3. Copy [`examples/config.example.txt`](./examples/config.example.txt) to `config.txt` and add your sensitive words/phrases (one per line).
 4. Click the **Tampermonkey icon → Import Word List (.json / .txt)** and select your file.
 5. Verify the menu shows your saved entry count (e.g., `Saved Entries: 7`).
@@ -86,7 +97,13 @@ Click the **Tampermonkey toolbar icon** on any webpage to access all controls:
 DDM/
 ├── assets/
 │   └── logo.svg                   # DDM Lock Buddy logo
-├── ddm.user.js                    # Main Tampermonkey userscript (v2.4)
+├── extension/                     # Cross-browser MV3 Extension (Chrome/Edge/Firefox)
+│   ├── manifest.json
+│   ├── blur.css                   # Static 0ms first-paint blur & anti-flash curtain
+│   ├── content.js                 # Document-start redaction engine
+│   ├── popup.html / popup.js      # Dark-mode toolbar popup UI
+│   └── icons/                     # Generated 16/48/128 PNG icons
+├── ddm.user.js                    # Standalone Tampermonkey userscript (v2.5.2)
 ├── README.md                      # Project overview & quick start
 ├── USER_GUIDE.md                  # Full setup guide, tips, & troubleshooting
 ├── CHANGELOG.md                   # Release history

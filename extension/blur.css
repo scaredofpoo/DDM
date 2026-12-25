@@ -1,0 +1,17 @@
+/* Applied synchronously by the browser before first paint (0ms anti-flash) */
+html[data-ddm-loading="1"] body {
+  visibility: hidden !important;
+}
+
+html:not([data-ddm-blur-off="1"]) input[type="email" i],
+html:not([data-ddm-blur-off="1"]) input[type="tel" i],
+html:not([data-ddm-blur-off="1"]) input[autocomplete="email" i],
+html:not([data-ddm-blur-off="1"]) input[autocomplete="tel" i],
+html:not([data-ddm-blur-off="1"]) input[autocomplete="street-address" i],
+html:not([data-ddm-blur-off="1"]) input[autocomplete^="address-" i],
+html:not([data-ddm-blur-off="1"]) input[autocomplete="postal-code" i],
+html:not([data-ddm-blur-off="1"]) input[autocomplete="name" i],
+html:not([data-ddm-blur-off="1"]) input:autofill,
+html:not([data-ddm-blur-off="1"]) input:-webkit-autofill {
+  filter: blur(6px) !important;
+}
