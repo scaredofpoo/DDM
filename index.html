@@ -314,7 +314,7 @@
       <img class="logo" src="./assets/logo.svg" alt="DDM — DontDoxMe Logo" />
       <h1>DontDoxMe (DDM)</h1>
       <p class="tagline">
-        An anti-flash Tampermonkey userscript that redacts personal info on stream with persistent storage, regex presets, autofill blur, and a panic hotkey.
+        A zero-flash Chrome, Edge, Brave &amp; Firefox extension that redacts personal info on stream with persistent storage, regex presets, autofill blur, and a panic hotkey.
       </p>
       <div class="badges">
         <span class="badge accent">v2.6.1</span>
@@ -339,7 +339,7 @@
         </div>
         <div class="card">
           <h3>Persistent Word List</h3>
-          <p>Import <code>.txt</code> or <code>.json</code> files into Tampermonkey storage (merge or replace), with <code>#</code> comments and <code>re:</code> regex support.</p>
+          <p>Import <code>.txt</code> or <code>.json</code> files into local extension storage (merge or replace), with <code>#</code> comments and <code>re:</code> regex support.</p>
         </div>
         <div class="card">
           <h3>Input &amp; Autofill Blur</h3>
@@ -347,7 +347,7 @@
         </div>
         <div class="card">
           <h3>Auto-Redact Presets</h3>
-          <p>Toggle built-in rules for emails, IPv4 addresses, and phone numbers right from the Tampermonkey menu.</p>
+          <p>Toggle built-in rules for IPv4 addresses (<code>ON</code> by default), emails, and phone numbers right from the toolbar popup.</p>
         </div>
         <div class="card">
           <h3>Cross-Tab Live Sync</h3>
@@ -355,13 +355,13 @@
         </div>
         <div class="card">
           <h3>Panic Blur Hotkey</h3>
-          <p>Press <code>Alt + Shift + P</code> (or use the menu item) to blur the entire viewport instantly if an image or map pops up.</p>
+          <p>Press <code>Alt + Shift + P</code> (or use the popup button) to blur the entire viewport instantly if an image or map pops up.</p>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>Quick Start (Browser Extension — Recommended)</h2>
+      <h2>Quick Start</h2>
       <ol class="steps">
         <li>Click <a href="https://github.com/scaredofpoo/DDM/releases/latest/download/ddm-extension.zip"><strong>Download Extension (.zip)</strong></a> and unzip it into a permanent folder (e.g. <code>ddm-extension</code>).</li>
         <li><strong>Chrome / Edge / Brave:</strong> open <code>chrome://extensions</code> → enable <strong>Developer mode</strong> → click <strong>Load unpacked</strong> → select that folder.</li>
@@ -370,14 +370,14 @@
         <li>Verify on the <a href="./examples/test-page.html">Live Test Page</a> (100% fake data).</li>
       </ol>
       <p style="margin:0.75rem 0 0;font-size:0.86rem;color:var(--muted);">
-        Prefer a userscript? You can also install <a href="https://raw.githubusercontent.com/scaredofpoo/DDM/main/ddm.user.js"><code>ddm.user.js</code></a> in Tampermonkey / Violentmonkey. To keep your config when updating the extension, unzip over the same folder and click <strong>Reload (↻)</strong>.
+        To keep your config when updating, unzip future releases over the exact same folder and click <strong>Reload (↻)</strong>.
       </p>
     </section>
 
     <section>
       <h2>Streamer Safety Notes</h2>
       <div class="callout">
-        <strong>What a userscript cannot hide:</strong>
+        <strong>What a browser extension cannot hide:</strong>
         <ul>
           <li>Native browser autofill popups (rendered outside the webpage DOM).</li>
           <li>Address bar URLs (e.g., <code>?email=...</code> query strings).</li>
@@ -410,7 +410,7 @@
         <strong>DontDoxMe (DDM)</strong> was created by <strong>scaredofpoo</strong> and vibe-coded with AI assistance using <strong>Google Antigravity</strong>.
       </p>
       <p>
-        Powered by standard Web APIs, built-in Tampermonkey <code>GM_*</code> storage APIs, and GitHub Pages. No data ever leaves your browser.
+        Powered by standard Web APIs, native browser extension storage (<code>storage.local</code>), and GitHub Pages. No data ever leaves your browser.
       </p>
       <p>
         Spot a bug or leak on a specific site? Open an issue on <a href="https://github.com/scaredofpoo/DDM/issues">GitHub Issues</a> — and blame the robots!

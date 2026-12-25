@@ -1,6 +1,6 @@
 # User Guide — DontDoxMe (DDM)
 
-This guide walks through installing, configuring, and safely using **DontDoxMe (DDM) v2.4** for live streaming or screen sharing.
+This guide walks through installing, configuring, and safely using **DontDoxMe (DDM) v2.6.1** (Chrome, Edge, Brave & Firefox extension) for live streaming or screen sharing.
 
 ---
 
@@ -8,14 +8,15 @@ This guide walks through installing, configuring, and safely using **DontDoxMe (
 
 1. [Before You Start](#before-you-start)
 2. [Installation](#installation)
-3. [Creating Your Word List](#creating-your-word-list)
-4. [Importing & Exporting (Preserving Data Across Updates)](#importing--exporting-preserving-data-across-updates)
-5. [Every Menu Option Explained](#every-menu-option-explained)
-6. [Using the Panic Blur Hotkey](#using-the-panic-blur-hotkey)
-7. [Built-in Presets & When to Use Them](#built-in-presets--when-to-use-them)
-8. [Per-Site Allowlist](#per-site-allowlist)
-9. [Pre-Stream Safety Checklist](#pre-stream-safety-checklist)
-10. [Troubleshooting & FAQ](#troubleshooting--faq)
+3. [Updating Without Losing Your Config](#updating-without-losing-your-config)
+4. [Creating Your Word List](#creating-your-word-list)
+5. [Importing & Exporting](#importing--exporting)
+6. [Toolbar Popup Options](#toolbar-popup-options)
+7. [Using the Panic Blur Hotkey](#using-the-panic-blur-hotkey)
+8. [Built-in Presets](#built-in-presets)
+9. [Per-Site Allowlist](#per-site-allowlist)
+10. [Pre-Stream Safety Checklist](#pre-stream-safety-checklist)
+11. [Troubleshooting & FAQ](#troubleshooting--faq)
 
 ---
 
@@ -32,12 +33,30 @@ For maximum safety, consider creating a **dedicated streaming browser profile** 
 
 ## Installation
 
-1. Install **[Tampermonkey](https://www.tampermonkey.net/)** for your browser (Chrome, Edge, Brave, Firefox, etc.).
-   - On Chromium browsers (Chrome/Edge/Brave), make sure **Developer Mode** is enabled in `chrome://extensions` if Tampermonkey prompts you to enable userscript execution.
-2. Open the Tampermonkey dashboard → click **`+` (Create a new script)**.
-3. Delete the placeholder template and paste the entire contents of [`ddm.user.js`](./ddm.user.js).
-4. Press **`Ctrl + S`** (or `Cmd + S`) to save.
-5. Make sure the script toggle is **Enabled**.
+1. Download **[`ddm-extension.zip`](https://github.com/scaredofpoo/DDM/releases/latest/download/ddm-extension.zip)** and unzip it into a **permanent folder** (for example: `Documents/ddm-extension`).
+2. Load it into your browser:
+   - **Chrome / Edge / Brave:**
+     1. Open `chrome://extensions` (or `edge://extensions` / `brave://extensions`).
+     2. Turn on **Developer mode** (top-right toggle).
+     3. Click **Load unpacked** and select your unzipped `ddm-extension` folder.
+   - **Firefox (109+):**
+     1. Open `about:debugging#/runtime/this-firefox`.
+     2. Click **Load Temporary Add-on...** and select `manifest.json` inside your unzipped folder.
+     *(Note: Firefox resets temporary add-ons on restart until signed via addons.mozilla.org.)*
+3. Pin the **DDM** icon to your browser toolbar so it's always one click away.
+
+---
+
+## Updating Without Losing Your Config
+
+Chrome gives each unpacked extension its own storage ID based on the **folder path**.
+
+To update DDM while keeping your saved word list, presets, and allowlist:
+1. Download the new **`ddm-extension.zip`**.
+2. Unzip it **over the exact same folder**, replacing the old files.
+3. Open `chrome://extensions` and click **Reload (↻)** on **DontDoxMe (DDM)**.
+
+Do **not** click *Remove* or rename/move the folder, or Chrome will treat it as a brand-new extension with empty storage.
 
 ---
 
@@ -50,6 +69,7 @@ You can use either a plain text file (`.txt`) or a JSON file (`.json`).
 Create a file named `config.txt` (generic name recommended so it doesn't stand out in Recent Files). Put **one word or phrase per line**:
 
 ```text
+# Lines starting with # are ignored as comments
 yourtown
 12345
 your city name
@@ -84,65 +104,51 @@ you@example.com
 
 ---
 
-## Importing & Exporting (Preserving Data Across Updates)
+## Importing & Exporting
 
-Your word list is stored inside **Tampermonkey's extension storage**, completely separate from the script code.
-
-- **Updating the script will NOT wipe your saved words or settings.**
-- You do **not** need to enable "Allow access to file URLs" in your browser.
-- Every change syncs live to **all open tabs**.
+All rules are stored locally inside your browser (`storage.local`) and sync live across **all open tabs**.
 
 ### To Import
-
-1. Open any regular website tab (not `chrome://` or the browser's New Tab page — Tampermonkey cannot run scripts there).
-2. Click the **Tampermonkey icon** in your browser toolbar.
-3. Click **Import Word List (.json / .txt)**.
-4. Select your `config.txt` or `config.json` file.
-5. If you already have saved entries, DDM asks whether to **OK = Merge** (keep existing + add new, skipping duplicates) or **Cancel = Replace** the list.
-6. You'll see a confirmation pop-up showing only the **number of saved entries** (never the actual text).
+1. Click the **DDM toolbar icon → Import List**.
+2. Select your `config.txt` or `config.json` file.
+3. If you already have saved entries, DDM asks whether to **OK = Merge** (keep existing + add new, skipping duplicates) or **Cancel = Replace** the list.
+4. The popup displays only the **count of saved entries** — never the words themselves.
 
 ### To Export / Back Up
-
-1. Click the **Tampermonkey icon → Export Word List (config.json)**.
+1. Click the **DDM toolbar icon → Export JSON**.
 2. Store the downloaded `config.json` somewhere safe (and never commit it to a public repo).
 
 ---
 
-## Every Menu Option Explained
+## Toolbar Popup Options
 
-| Menu Item | Description |
+| Control | Description |
 | :--- | :--- |
-| **Import Word List (.json / .txt)** | Replaces your saved custom word list with the contents of a local file. |
-| **Export Word List (config.json)** | Downloads your current custom word list as a JSON file. |
-| **Saved Entries: N** | Shows how many custom entries are currently saved. Safe to click on stream. |
-| **Replacement Style: `[REDACTED]` / `████ Blocks`** | Switches between literal `[REDACTED]` text and same-length solid block characters (capped at 40 chars). Block mode reduces page layout jumping. |
-| **Sensitive Field Blur: ON / OFF** | When `ON`, automatically blurs `input[type="email"]`, `type="tel"`, address `autocomplete` fields, and browser-autofilled inputs (`:autofill`). Does **not** break login or form submission. |
-| **Auto-Redact Emails: ON / OFF** | Built-in regex preset that redacts any email address on any page. |
-| **Auto-Redact IPv4: ON / OFF** | Built-in regex preset that redacts IPv4 addresses (e.g., `203.0.113.42`). |
-| **Auto-Redact Phones: ON / OFF** | Built-in regex preset that redacts common formatted phone numbers. |
-| **Allowlist \<domain\> / Re-enable on \<domain\>** | Skips redaction and blurring on the current site. Reload after allowlisting to restore already-redacted text. |
-| **Panic Blur (ON/OFF) [Alt+Shift+P]** | Toggles a full-page blur overlay. Can also be triggered via **`Alt + Shift + P`**. |
-| **Run Self-Check** | Opens a stream-safe status summary (rule count, active presets, allowlist state, observer status — never prints saved words). |
+| **Saved entries / Injected at** | Shows how many custom entries are saved and confirms injection timing (`loading` = 0ms `document_start`). |
+| **Import List / Export JSON** | Import a `.txt`/`.json` word list or download a backup as `config.json`. |
+| **Sensitive Field Blur** | Blurs `input[type="email"]`, `type="tel"`, address `autocomplete` fields, and browser-autofilled inputs (`:autofill`) at 0ms without breaking forms. |
+| **Use `████` Block Mode** | Switches between literal `[REDACTED]` text and same-length solid block characters (capped at 40 chars). |
+| **Auto-Redact IPv4 / Emails / Phones** | Built-in regex presets. **IPv4** starts **ON** by default; **Emails** and **Phones** start **OFF**. |
+| **Allowlist \<domain\>** | Skips redaction and blurring on the current site. Reload after allowlisting to restore already-redacted text. |
+| **Toggle Panic Blur (Alt+Shift+P)** | Toggles a full-page blur overlay. |
 
 ---
 
 ## Using the Panic Blur Hotkey
 
-Press **`Alt + Shift + P`** at any time — or click **Panic Blur** in the Tampermonkey menu — to immediately blur the entire webpage viewport. Trigger it again to clear the blur.
+Press **`Alt + Shift + P`** at any time — or click **Toggle Panic Blur** in the DDM popup — to immediately blur the entire webpage viewport. Trigger it again to clear the blur.
 
 Use this whenever something appears that text redaction **cannot** catch — like a Google Map, shipping label PDF, screenshot/image, or unexpected popup.
 
-> **Customizing the hotkey:** `Alt + Shift + P` avoids common browser shortcuts like `Ctrl + Shift + B` (bookmarks bar). If you prefer another key combination, change the `e.altKey && e.shiftKey && e.code === 'KeyP'` check near the bottom of `ddm.user.js`.
+> **Customizing the hotkey:** Edit `e.altKey && e.shiftKey && e.code === 'KeyP'` near the bottom of `extension/content.js`, then click **Reload (↻)** in `chrome://extensions`.
 
 ---
 
-## Built-in Presets & When to Use Them
+## Built-in Presets
 
-**Auto-Redact IPv4** starts **ON** by default to help prevent accidental IP leaks on stream; **Emails** and **Phones** start **OFF** so they don't unexpectedly alter normal browsing on first install:
-
-- **Auto-Redact Emails** — Great to leave **ON** while streaming. Catches recovery emails and secondary accounts you forgot to list.
-- **Auto-Redact IPv4** — Great when opening router settings, game server dashboards, or speed tests. May occasionally redact 4-part software version numbers (e.g., `1.2.3.4`).
-- **Auto-Redact Phones** — Matches formatted phone numbers (with spaces, dots, dashes, or parentheses) while avoiding random 10-digit order IDs.
+- **Auto-Redact IPv4 (`ON` by default)** — Helps prevent accidental IP leaks on router settings, game server dashboards, or speed tests. May occasionally redact 4-part software version numbers (e.g., `1.2.3.4`).
+- **Auto-Redact Emails (`OFF` by default)** — Great to turn **ON** while streaming to catch recovery emails and secondary accounts you forgot to list.
+- **Auto-Redact Phones (`OFF` by default)** — Matches formatted phone numbers (with spaces, dots, dashes, or parentheses) while avoiding random 10-digit order IDs.
 
 ---
 
@@ -151,41 +157,34 @@ Use this whenever something appears that text redaction **cannot** catch — lik
 If a trusted site (like a local dev server) looks odd because of `Sensitive Field Blur` or a regex preset:
 
 1. Visit that site.
-2. Click the **Tampermonkey icon → Allowlist \<domain\>**.
+2. Click the **DDM toolbar icon → Allowlist \<domain\>**.
 3. Reload the tab to restore any text that was already replaced.
 
-Allowlisting a parent domain (like `example.com`) also covers subdomains (like `app.example.com`). You can re-enable it from the same menu item at any time.
+Allowlisting a parent domain (like `example.com`) also covers subdomains (like `app.example.com`). You can re-enable it from the same button at any time.
 
 ---
 
 ## Pre-Stream Safety Checklist
 
-- [ ] Verify the Tampermonkey menu shows **`Saved Entries: N`** (with `N > 0`) or that presets are **ON**.
+- [ ] Open the DDM popup and confirm **`Saved entries`** is `> 0` (or that presets are **ON**).
 - [ ] Confirm **no yellow "0 rules active" warning pill** is visible at the bottom-right.
-- [ ] Test safely using the **[live test page](https://scaredofpoo.github.io/DDM/examples/test-page.html)** (or local [`examples/test-page.html`](./examples/test-page.html)) before opening real accounts on stream.
-- [ ] Keep **browser autofill disabled** on your streaming profile (scripts cannot hide native browser autofill dropdowns).
+- [ ] Test safely using the **[live test page](https://scaredofpoo.github.io/DDM/examples/test-page.html)** (100% fake data) before opening real accounts on stream.
+- [ ] Keep **browser autofill disabled** on your streaming profile (extensions cannot hide native browser autofill dropdowns).
 - [ ] Watch out for **URLs / address bar** parameters when clicking links from emails or checkout pages.
-- [ ] Keep **`Alt + Shift + P`** (or the **Panic Blur** menu item) in mind for images, maps, and PDFs.
+- [ ] Keep **`Alt + Shift + P`** (or the **Panic Blur** button) in mind for images, maps, and PDFs.
 
 ---
 
 ## Troubleshooting & FAQ
 
 ### Why do I see a yellow "DDM: 0 rules active" badge?
-You haven't imported a word list yet and all built-in regex presets are turned off. Import your `config.txt`/`config.json` or enable a preset from the Tampermonkey menu, and the badge disappears automatically.
+You haven't imported a word list yet and all built-in regex presets are turned off. Open the DDM toolbar popup to import your `config.txt`/`config.json` or enable a preset, and the badge disappears automatically.
 
-### The script didn't run on a page!
-- Tampermonkey cannot run on internal browser pages (`chrome://`, `about:`, New Tab, or the Chrome Web Store).
+### The extension didn't run on a page!
+- Browsers block extensions on internal pages (`chrome://`, `about:`, New Tab, Chrome Web Store, and Mozilla Add-ons).
 - Check whether the site is in your **Allowlist**.
-- Reload the page once after installing the script for the first time.
+- Reload the page once after installing or reloading the extension.
 
-### A site updated a field via JavaScript and it flashed or wasn't blurred!
-- Open the field or click into it — the script re-checks inputs on `DOMContentLoaded`, `load`, `input`, `change`, and `focusin`.
-- If the field is a standard email/tel/address field, make sure **Sensitive Field Blur** is **ON**.
-
-### Why didn't the menu update on older userscript managers?
-If you use a manager other than Tampermonkey that doesn't support `GM_unregisterMenuCommand`, the menu labels may not refresh until you reload the tab. The underlying settings still save and apply immediately.
-
-### Can this script hide my password or autofill dropdown?
-- **Password inputs (`type="password"`):** Already masked as dots by the browser, so the script leaves them alone.
-- **Native autofill dropdown popups:** No userscript or extension can touch these because browsers render them outside the webpage DOM for security. Disable autofill or use a separate streaming browser profile to prevent leaks.
+### Can this extension hide my password or autofill dropdown?
+- **Password inputs (`type="password"`):** Already masked as dots by the browser, so DDM leaves them alone.
+- **Native autofill dropdown popups:** No browser extension can touch these because browsers render them outside the webpage DOM for security. Disable autofill or use a separate streaming browser profile to prevent leaks.

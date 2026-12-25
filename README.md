@@ -5,7 +5,7 @@
 <h1 align="center">DontDoxMe (DDM)</h1>
 
 <p align="center">
-  <strong>Anti-Flash PII Redactor for Streamers</strong>
+  <strong>0ms Anti-Flash PII Redactor Extension for Streamers</strong>
 </p>
 
 <p align="center">
@@ -16,8 +16,8 @@
 </p>
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/scaredofpoo/DDM/main/ddm.user.js">
-    <img src="https://img.shields.io/badge/Install%20in%20Tampermonkey-00e5b0?style=for-the-badge&logo=tampermonkey&logoColor=09090b" alt="Install in Tampermonkey" />
+  <a href="https://github.com/scaredofpoo/DDM/releases/latest/download/ddm-extension.zip">
+    <img src="https://img.shields.io/badge/Download%20Extension%20(.zip)-00e5b0?style=for-the-badge" alt="Download Extension (.zip)" />
   </a>
   &nbsp;
   <a href="https://scaredofpoo.github.io/DDM/examples/test-page.html">
@@ -25,9 +25,9 @@
   </a>
 </p>
 
-A fast, privacy-focused Tampermonkey userscript for **streamers and screen-sharers** that redacts personal information (emails, addresses, cities, zip codes, phone numbers, and custom phrases) across websites **without flashing** sensitive text on screen.
+A fast, privacy-focused **Chrome, Edge, Brave, and Firefox** extension for **streamers and screen-sharers** that redacts personal information (emails, addresses, cities, zip codes, phone numbers, IPv4 addresses, and custom phrases) across websites **with zero flash** before the first pixel paints.
 
-> **New to userscripts?** Jump straight to the step-by-step **[User Guide](./USER_GUIDE.md)**.
+> **New here?** Jump to the step-by-step **[User Guide](./USER_GUIDE.md)** or visit the **[Project Website](https://scaredofpoo.github.io/DDM/)**.
 
 ---
 
@@ -35,59 +35,34 @@ A fast, privacy-focused Tampermonkey userscript for **streamers and screen-share
 
 | Feature | What it does |
 | :--- | :--- |
-| **Anti-flash (`document-start`)** | Redacts text, attributes, and nodes as the page builds via `MutationObserver` before paint. |
-| **Persistent external word list** | Import a `.txt` or `.json` file into Tampermonkey storage (**merge or replace**), with `#` comments and optional `re:` custom regex lines. |
-| **Cross-tab live sync** | Importing words or toggling settings in one tab updates every other open tab immediately. |
+| **True 0ms anti-flash** | Static `blur.css` hides `<body>` *before first paint* until `content.js` finishes redacting and blurring (with a 1500ms safety timeout). |
+| **Persistent word list** | Import a `.txt` or `.json` file into local extension storage (**merge or replace**), with `#` comments and optional `re:` custom regex lines. |
+| **Cross-tab live sync** | Importing words or toggling settings in one tab updates every other open tab immediately via `storage.onChanged`. |
 | **Smart regex matching** | Escapes special characters (`.`, `+`, `(`, `)`, `@`), matches longest phrases first, and handles `&nbsp;` / double spaces / line breaks. |
-| **Optional auto-redaction presets** | Toggle built-in rules for **emails**, **IPv4 addresses**, and **phone numbers** right from the menu. |
+| **Built-in auto-redaction presets** | Toggle rules for **IPv4** (`ON` by default), **Emails**, and **Phones** right from the toolbar popup. |
 | **Input & autofill blurring** | CSS-blurs `email`, `tel`, address `autocomplete`, and `:autofill` fields **without breaking logins or form submissions**. |
 | **`contenteditable` safety** | Blurs matching rich-text editors (Gmail, Notion, Discord web) instead of mutating text nodes, keeping drafts and cursors intact. |
-| **Open Shadow DOM coverage** | Patches `attachShadow` so web components and modern widgets are observed too. |
 | **Two replacement styles** | Switch between `[REDACTED]` and same-length `████` blocks (capped at 40 characters) to reduce layout shifts. |
-| **Per-site allowlist** | Quickly disable/re-enable redaction for specific domains from the Tampermonkey menu. |
-| **Panic blur hotkey** | Press **`Alt + Shift + P`** (or use the menu item) at any time to blur the entire viewport instantly. |
-| **Auto-updates & self-check** | Supports Tampermonkey auto-updates (`@updateURL`/`@downloadURL`), displays the DDM icon, and includes a stream-safe **Run Self-Check** menu dialog. |
-| **Stream-safe UI** | Menu actions never display your saved words — only the entry count — and exports default to a generic `config.json` filename. |
-| **Empty-list warning** | Displays a small dismissible warning pill if 0 custom words and 0 presets are active, preventing false confidence. |
+| **Per-site allowlist** | Quickly disable or re-enable redaction for specific domains from the popup. |
+| **Panic blur hotkey** | Press **`Alt + Shift + P`** (or click the button in the popup) at any time to blur the entire viewport instantly. |
+| **Stream-safe UI** | Never displays your saved words — only the entry count — and exports default to a generic `config.json` filename. |
+| **Empty-list warning** | Displays a small dismissible warning pill if 0 custom words and 0 presets are active. |
 
 ---
 
 ## Quick Start
 
-### Option A: Browser Extension — Chrome, Edge, Brave & Firefox *(Recommended for true 0ms anti-flash)*
-
-Uses a static `manifest.json` `blur.css` + `document_start` content script so fields blur **before the first pixel paints** — no Tampermonkey service-worker delay, and no default blacklist blocking PayPal/Stripe.
-
-- **Chrome / Edge / Brave:** Open `chrome://extensions` → enable **Developer mode** → click **Load unpacked** → select the [`extension/`](./extension) folder.
-- **Firefox (109+):** Open `about:debugging#/runtime/this-firefox` → click **Load Temporary Add-on...** → select [`extension/manifest.json`](./extension/manifest.json).
-
-Click the **DDM toolbar icon** to import your word list, toggle presets (**IPv4** is `ON` by default), or check injection timing.
-
-### Option B: Tampermonkey Userscript
-
-1. Install **[Tampermonkey](https://www.tampermonkey.net/)** (or **[Violentmonkey](https://violentmonkey.github.io/)**).
-2. Install [`ddm.user.js`](https://raw.githubusercontent.com/scaredofpoo/DDM/main/ddm.user.js) (or copy the contents of [`ddm.user.js`](./ddm.user.js) into a new script).
+1. Download **[`ddm-extension.zip`](https://github.com/scaredofpoo/DDM/releases/latest/download/ddm-extension.zip)** and unzip it into a permanent folder (e.g. `ddm-extension`).
+2. Load it into your browser:
+   - **Chrome / Edge / Brave:** Open `chrome://extensions` → enable **Developer mode** → click **Load unpacked** → select your unzipped folder.
+   - **Firefox (109+):** Open `about:debugging#/runtime/this-firefox` → click **Load Temporary Add-on...** → select `manifest.json`.
 3. Copy [`examples/config.example.txt`](./examples/config.example.txt) to `config.txt` and add your sensitive words/phrases (one per line).
-4. Click the **Tampermonkey icon → Import Word List (.json / .txt)** and select your file.
-5. Verify the menu shows your saved entry count (e.g., `Saved Entries: 7`).
+4. Click the **DDM toolbar icon → Import List** and select your file off-stream.
+5. Verify everything on the **[Live Test Page](https://scaredofpoo.github.io/DDM/examples/test-page.html)** (100% fake data).
+
+> **Updating without losing your config:** Unzip future `ddm-extension.zip` releases **over the exact same folder**, then click **Reload (↻)** in `chrome://extensions`. Do **not** click *Remove* or move the folder.
 
 > **Tip:** Never commit your real `config.txt` or `config.json` to Git. Both filenames are already excluded in [`.gitignore`](./.gitignore).
-
----
-
-## Menu Controls
-
-Click the **Tampermonkey toolbar icon** on any webpage to access all controls:
-
-- **Import Word List (.json / .txt)** — Load words into persistent extension storage.
-- **Export Word List (config.json)** — Save a backup of your current list.
-- **Saved Entries: N** — Shows how many custom entries are stored (never reveals them).
-- **Replacement Style** — Toggle between `[REDACTED]` and `████ Blocks`.
-- **Sensitive Field Blur** — Toggle automatic CSS blurring of `email`/`tel`/address/autofill inputs.
-- **Auto-Redact Emails / IPv4 / Phones** — Optional built-in regex presets (**IPv4** is `ON` by default; Emails and Phones start `OFF`).
-- **Allowlist \<domain\>** — Exclude or re-enable the current site.
-- **Panic Blur [Alt+Shift+P]** — Toggle a full-viewport blur overlay (also bound to `Alt + Shift + P`).
-- **Run Self-Check** — Stream-safe status dialog confirming rule count, presets, allowlist state, and observer status.
 
 ---
 
@@ -102,31 +77,31 @@ DDM/
 │   ├── blur.css                   # Static 0ms first-paint blur & anti-flash curtain
 │   ├── content.js                 # Document-start redaction engine
 │   ├── popup.html / popup.js      # Dark-mode toolbar popup UI
-│   └── icons/                     # Generated 16/48/128 PNG icons
-├── ddm.user.js                    # Standalone Tampermonkey userscript (v2.5.2)
-├── README.md                      # Project overview & quick start
-├── USER_GUIDE.md                  # Full setup guide, tips, & troubleshooting
-├── CHANGELOG.md                   # Release history
+│   └── icons/                     # 16/48/128 PNG icons
 ├── examples/
 │   ├── config.example.txt         # Sample newline-separated word list
 │   ├── config.example.json        # Sample JSON array word list
 │   └── test-page.html             # Live test page with fake PII (GitHub Pages)
+├── index.html                     # Dark-mode GitHub Pages landing site
+├── README.md                      # Project overview & quick start
+├── USER_GUIDE.md                  # Full setup guide, tips, & troubleshooting
+├── CHANGELOG.md                   # Release history
 ├── LICENSE                        # MIT License
-└── .gitignore                     # Keeps personal config files out of Git
+└── .gitignore                     # Keeps personal config files & zips out of Git
 ```
 
 ---
 
 ## Known Limitations (Important for Streamers)
 
-Because this script runs inside the webpage DOM, it **cannot** hide:
+Because this extension runs inside the webpage DOM, it **cannot** hide:
 
 - **Native browser autofill popups** (rendered outside the webpage DOM by the browser)
 - **Address bar / URLs** (e.g., query parameters like `?email=...`)
-- **Images, PDFs, `<canvas>`, or maps** (use `Alt + Shift + P` panic blur or the menu toggle!)
+- **Images, PDFs, `<canvas>`, or maps** (use `Alt + Shift + P` panic blur!)
 - **Closed Shadow DOM** components (`mode: "closed"`)
 - **OS desktop notifications**
-- **The Tampermonkey code editor or OS file picker** (always configure off-stream)
+- **The OS file picker** (always import your word list off-stream)
 
 See the **[Pre-Stream Safety Checklist](./USER_GUIDE.md#pre-stream-safety-checklist)** in the User Guide for recommended browser settings.
 
@@ -134,13 +109,12 @@ See the **[Pre-Stream Safety Checklist](./USER_GUIDE.md#pre-stream-safety-checkl
 
 ## Privacy
 
-- **100% local:** No data is ever sent to external servers. All rules live in your browser's Tampermonkey storage.
-- **No console leaks:** The script never prints or alerts your saved words.
-- **Zero external dependencies:** Uses only standard Web APIs and built-in Tampermonkey `GM_*` APIs.
+- **100% local:** No data is ever sent to external servers. All rules live in your browser's local extension storage (`storage.local`).
+- **No console leaks:** The extension never prints or alerts your saved words.
+- **Zero external dependencies:** Uses only standard Web APIs and native browser extension APIs.
 
 ---
 
 ## License
 
 Released under the [MIT License](./LICENSE). See [CHANGELOG.md](./CHANGELOG.md) for release notes.
-
