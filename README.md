@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.5.2-blue" alt="Version 2.5.2" />
-  <img src="https://img.shields.io/badge/Tampermonkey-compatible-00485B" alt="Tampermonkey Compatible" />
-  <img src="https://img.shields.io/badge/run--at-document--start-brightgreen" alt="Runs at document-start" />
+  <img src="https://img.shields.io/badge/version-2.6.1-blue" alt="Version 2.6.1" />
+  <img src="https://img.shields.io/badge/Chrome%20%7C%20Edge%20%7C%20Firefox-MV3-00485B" alt="Chrome, Edge, and Firefox MV3 Extension" />
+  <img src="https://img.shields.io/badge/0ms-anti--flash-brightgreen" alt="0ms Anti-Flash" />
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License" />
 </p>
 
