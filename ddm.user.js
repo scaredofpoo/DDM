@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DontDoxMe (DDM) — Anti-Flash PII Redactor
 // @namespace    https://github.com/scaredofpoo/DDM
-// @version      2.4
+// @version      2.4.1
 // @description  Anti-flash PII redaction with persistent storage, cross-tab sync, regex presets, autofill/input blur, contenteditable safety, allowlist, self-check, and panic blur hotkey.
 // @author       scaredofpoo
 // @homepageURL  https://github.com/scaredofpoo/DDM
@@ -168,27 +168,30 @@
         if (existing) return;
 
         const css = `
-            input[type="email"],
-            input[type="tel"],
-            input[autocomplete="email"],
-            input[autocomplete="tel"],
-            input[autocomplete="street-address"],
-            input[autocomplete^="address-"],
-            input[autocomplete="postal-code"],
-            input[autocomplete="name"],
+            input[type="email" i],
+            input[type="tel" i],
+            input[autocomplete="email" i],
+            input[autocomplete="tel" i],
+            input[autocomplete="street-address" i],
+            input[autocomplete^="address-" i],
+            input[autocomplete="postal-code" i],
+            input[autocomplete="name" i],
             input:autofill,
             input:-webkit-autofill {
                 filter: blur(6px) !important;
             }
         `;
-        if (typeof GM_addStyle === 'function') {
-            const styleEl = GM_addStyle(css);
-            if (styleEl) styleEl.id = BLUR_STYLE_ID;
-        } else if (document.head || document.documentElement) {
+        const target = document.head || document.documentElement;
+        if (target) {
             const style = document.createElement('style');
             style.id = BLUR_STYLE_ID;
             style.textContent = css;
-            (document.head || document.documentElement).appendChild(style);
+            target.appendChild(style);
+            return;
+        }
+        if (typeof GM_addStyle === 'function') {
+            const styleEl = GM_addStyle(css);
+            if (styleEl && styleEl.setAttribute) styleEl.id = BLUR_STYLE_ID;
         }
     }
 
@@ -302,10 +305,10 @@
         if (!root || isOwnUI(root)) return;
 
         if (testRegex && testRegex.test(root.textContent || '')) {
-            root.style.filter = 'blur(6px)';
+            root.style.setProperty('filter', 'blur(6px)', 'important');
             root.dataset.piiBlurred = '1';
         } else if (root.dataset.piiBlurred === '1') {
-            root.style.filter = '';
+            root.style.removeProperty('filter');
             delete root.dataset.piiBlurred;
         }
     }
@@ -324,10 +327,10 @@
         if (!isTextarea && !isTextInput) return;
 
         if (testRegex && testRegex.test(el.value || '')) {
-            el.style.filter = 'blur(6px)';
+            el.style.setProperty('filter', 'blur(6px)', 'important');
             el.dataset.piiBlurred = '1';
         } else if (el.dataset.piiBlurred === '1') {
-            el.style.filter = '';
+            el.style.removeProperty('filter');
             delete el.dataset.piiBlurred;
         }
     }
@@ -450,7 +453,7 @@
 
     function clearInlineBlurs() {
         document.querySelectorAll('[data-pii-blurred="1"]').forEach((el) => {
-            el.style.filter = '';
+            el.style.removeProperty('filter');
             delete el.dataset.piiBlurred;
         });
     }
@@ -610,7 +613,7 @@
             .filter(([key]) => presets[key])
             .map(([, def]) => def.label.replace('Auto-Redact ', ''));
         const statusLines = [
-            `DDM v2.4 Self-Check`,
+            `DDM v2.4.1 Self-Check`,
             `──────────────────────────`,
             `Custom entries saved: ${getSavedWords().length}`,
             `Auto-redact presets: ${activePresets.length ? activePresets.join(', ') : 'None'}`,
@@ -727,6 +730,7 @@
             bootObserver.observe(document, { childList: true });
             return;
         }
+        applySensitiveFieldCSS();
         if (!isSiteAllowlisted()) {
             startObserving();
             walkAndCensor(document.documentElement);
@@ -737,6 +741,7 @@
     start();
 
     document.addEventListener('DOMContentLoaded', () => {
+        applySensitiveFieldCSS();
         if (!isSiteAllowlisted()) {
             walkAndCensor(document.documentElement);
             sweepInputs(document);

@@ -2,6 +2,11 @@
 
 All notable changes to **DontDoxMe (DDM)** are documented here.
 
+## [2.4.1] — 2026-12-25
+
+### Fixed
+- **Eliminated email/sensitive input blur flash:** Injects the sensitive-field `<style>` element synchronously into `document.documentElement` as soon as it exists (instead of waiting on `GM_addStyle`), re-verifies on `start()` and `DOMContentLoaded`, uses case-insensitive CSS attribute selectors, and sets inline blur with `!important`.
+
 ## [2.4] — 2026-12-25
 
 ### Added
