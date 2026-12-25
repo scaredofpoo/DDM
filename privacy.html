@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — DontDoxMe (DDM)</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #00e5b0;
+      --link: #58a6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2.5rem 1.25rem 3rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.75rem;
+    }
+    .updated {
+      margin: 0 0 1.5rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    h2 {
+      margin: 1.5rem 0 0.5rem;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+    p, li {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    strong { color: var(--text); }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="updated"><strong>DontDoxMe (DDM)</strong> · Last updated: December 25, 2026</p>
+
+    <h2>1. No Data Collection</h2>
+    <p>
+      <strong>DontDoxMe (DDM) does not collect, transmit, store remotely, sell, or share any personal or usage data.</strong>
+      There are no external servers, no analytics, no telemetry, no ads, and no third-party tracking scripts.
+    </p>
+
+    <h2>2. Local Browser Storage Only</h2>
+    <p>
+      Any custom redaction words, regex patterns, preset toggles, replacement style preference, and site allowlist entries you configure are stored <strong>strictly locally</strong> in your browser using the built-in <code>storage.local</code> API. That data never leaves your device unless you explicitly click <strong>Export JSON</strong> to save a backup file to your own computer.
+    </p>
+
+    <h2>3. Permissions Explained</h2>
+    <ul>
+      <li><strong><code>storage</code>:</strong> Saves your redaction list and settings locally in your browser.</li>
+      <li><strong><code>activeTab</code>:</strong> Reads the active tab's hostname only when you open the popup, so you can allowlist the current site, toggle Panic Blur, or check injection timing.</li>
+      <li><strong><code>&lt;all_urls&gt;</code>:</strong> Required to apply the anti-flash blur stylesheet and local text redaction across websites you visit while streaming or screen sharing. All page processing happens 100% locally in memory.</li>
+    </ul>
+
+    <h2>4. Changes &amp; Contact</h2>
+    <p>
+      If this policy changes in a future version, updates will be posted on this page. Questions or issues can be reported on <a href="https://github.com/scaredofpoo/DDM/issues">GitHub Issues</a>.
+    </p>
+
+    <footer>
+      <a href="./index.html">&larr; Back to DDM Home</a>
+      <span>Created by scaredofpoo · AI-assisted (Google Antigravity)</span>
+    </footer>
+  </main>
+</body>
+</html>
