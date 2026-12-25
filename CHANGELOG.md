@@ -2,6 +2,12 @@
 
 All notable changes to **DontDoxMe (DDM)** are documented here.
 
+## [2.6.2] — 2026-12-25
+
+### Fixed
+- **Firefox AMO validation:** Added `browser_specific_settings.gecko.data_collection_permissions` (`required: ["none"]`) and updated `strict_min_version` to `140.0`.
+- **ZIP archive paths:** Packaged `ddm-extension.zip` with POSIX forward slashes (`/`) instead of Windows backslashes (`\`).
+
 ## [2.6.1] — 2026-12-25
 
 ### Fixed
