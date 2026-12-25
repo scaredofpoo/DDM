@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DontDoxMe (DDM) — Anti-Flash PII Redactor for Streamers</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-hover: #1c222b;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #00e5b0;
+      --accent-dark: #09090b;
+      --badge-bg: #21262d;
+      --link: #58a6ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 2.5rem;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero img.logo {
+      width: 156px;
+      height: auto;
+      display: block;
+      margin: 0 auto 1rem;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero .tagline {
+      margin: 0.45rem auto 1.15rem;
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 580px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .badge.accent {
+      border-color: rgba(0, 229, 176, 0.45);
+      color: var(--accent);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.7rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: #2ef0c1;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+    }
+
+    /* Sections */
+    section {
+      margin-top: 2.25rem;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.35rem;
+      font-weight: 700;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 0.98rem;
+      color: var(--accent);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    ol.steps {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem 1.1rem 2.4rem;
+      margin: 0;
+    }
+    ol.steps li {
+      margin-bottom: 0.55rem;
+    }
+    ol.steps li:last-child {
+      margin-bottom: 0;
+    }
+
+    code {
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 0.1rem 0.38rem;
+      font-size: 0.86em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--text);
+    }
+
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid #d29922;
+      border-radius: 8px;
+      padding: 0.95rem 1.1rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .callout strong { color: var(--text); }
+    .callout ul {
+      margin: 0.5rem 0 0;
+      padding-left: 1.2rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .ai-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font: 600 0.78rem/1 inherit;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .ai-pill:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(1, 4, 9, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 6px;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+    }
+    .modal-close:hover {
+      color: var(--text);
+      border-color: var(--muted);
+    }
+    .modal p {
+      margin: 0 0 0.7rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .modal p:last-child { margin-bottom: 0; }
+    .modal strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <img class="logo" src="./assets/logo.svg" alt="DDM — DontDoxMe Logo" />
+      <h1>DontDoxMe (DDM)</h1>
+      <p class="tagline">
+        An anti-flash Tampermonkey userscript that redacts personal info on stream with persistent storage, regex presets, autofill blur, and a panic hotkey.
+      </p>
+      <div class="badges">
+        <span class="badge accent">v2.5</span>
+        <span class="badge">Tampermonkey</span>
+        <span class="badge">document-start</span>
+        <span class="badge">MIT License</span>
+        <span class="badge">100% Local</span>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://raw.githubusercontent.com/scaredofpoo/DDM/main/ddm.user.js">Install in Tampermonkey</a>
+        <a class="btn btn-secondary" href="./examples/test-page.html">Try Live Test Page</a>
+        <a class="btn btn-secondary" href="https://github.com/scaredofpoo/DDM">View on GitHub</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Key Features</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Anti-Flash Curtain</h3>
+          <p>Runs at <code>document-start</code> and briefly hides the body until the first redaction and blur pass completes.</p>
+        </div>
+        <div class="card">
+          <h3>Persistent Word List</h3>
+          <p>Import <code>.txt</code> or <code>.json</code> files into Tampermonkey storage (merge or replace), with <code>#</code> comments and <code>re:</code> regex support.</p>
+        </div>
+        <div class="card">
+          <h3>Input &amp; Autofill Blur</h3>
+          <p>CSS-blurs <code>email</code>, <code>tel</code>, address <code>autocomplete</code>, and <code>:autofill</code> fields without breaking logins or forms.</p>
+        </div>
+        <div class="card">
+          <h3>Auto-Redact Presets</h3>
+          <p>Toggle built-in rules for emails, IPv4 addresses, and phone numbers right from the Tampermonkey menu.</p>
+        </div>
+        <div class="card">
+          <h3>Cross-Tab Live Sync</h3>
+          <p>Importing words or toggling settings in one tab updates every other open tab automatically.</p>
+        </div>
+        <div class="card">
+          <h3>Panic Blur Hotkey</h3>
+          <p>Press <code>Alt + Shift + P</code> (or use the menu item) to blur the entire viewport instantly if an image or map pops up.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Quick Start</h2>
+      <ol class="steps">
+        <li>Install <a href="https://www.tampermonkey.net/">Tampermonkey</a> in your browser.</li>
+        <li>Click <a href="https://raw.githubusercontent.com/scaredofpoo/DDM/main/ddm.user.js"><strong>Install in Tampermonkey</strong></a> above.</li>
+        <li>Prepare a <code>config.txt</code> file off-stream (see <a href="https://github.com/scaredofpoo/DDM/blob/main/examples/config.example.txt"><code>config.example.txt</code></a>) with one phrase per line.</li>
+        <li>Open the Tampermonkey menu → <strong>Import Word List (.json / .txt)</strong> → choose your file.</li>
+        <li>Verify everything on the <a href="./examples/test-page.html">Live Test Page</a> (100% fake data).</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Streamer Safety Notes</h2>
+      <div class="callout">
+        <strong>What a userscript cannot hide:</strong>
+        <ul>
+          <li>Native browser autofill popups (rendered outside the webpage DOM).</li>
+          <li>Address bar URLs (e.g., <code>?email=...</code> query strings).</li>
+          <li>Images, PDFs, <code>&lt;canvas&gt;</code>, or maps — keep <code>Alt + Shift + P</code> ready!</li>
+          <li>Closed Shadow DOM elements and OS desktop notifications.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-links">
+        <a href="https://github.com/scaredofpoo/DDM">Repository</a>
+        <a href="https://github.com/scaredofpoo/DDM/blob/main/USER_GUIDE.md">User Guide</a>
+        <a href="https://github.com/scaredofpoo/DDM/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/scaredofpoo/DDM/releases">Releases</a>
+      </div>
+      <button type="button" class="ai-pill" id="about-ai-btn" aria-haspopup="dialog" aria-controls="about-ai-modal">
+        🤖 Vibe-coded with AI
+      </button>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="about-ai-modal" role="dialog" aria-modal="true" aria-labelledby="about-ai-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="about-ai-title">About this project</h3>
+        <button type="button" class="modal-close" id="about-ai-close" aria-label="Close modal">&times;</button>
+      </div>
+      <p>
+        <strong>DontDoxMe (DDM)</strong> was created by <strong>scaredofpoo</strong> and vibe-coded with AI assistance using <strong>Google Antigravity</strong>.
+      </p>
+      <p>
+        Powered by standard Web APIs, built-in Tampermonkey <code>GM_*</code> storage APIs, and GitHub Pages. No data ever leaves your browser.
+      </p>
+      <p>
+        Spot a bug or leak on a specific site? Open an issue on <a href="https://github.com/scaredofpoo/DDM/issues">GitHub Issues</a> — and blame the robots!
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('about-ai-btn');
+      const modal = document.getElementById('about-ai-modal');
+      const closeBtn = document.getElementById('about-ai-close');
+
+      function openModal() {
+        modal.classList.add('open');
+        closeBtn.focus();
+      }
+      function closeModal() {
+        modal.classList.remove('open');
+        btn.focus();
+      }
+
+      btn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) {
+          closeModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
