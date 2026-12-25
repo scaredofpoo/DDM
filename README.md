@@ -19,6 +19,10 @@
   <a href="https://raw.githubusercontent.com/scaredofpoo/DDM/main/ddm.user.js">
     <img src="https://img.shields.io/badge/Install%20in%20Tampermonkey-00e5b0?style=for-the-badge&logo=tampermonkey&logoColor=09090b" alt="Install in Tampermonkey" />
   </a>
+  &nbsp;
+  <a href="https://scaredofpoo.github.io/DDM/examples/test-page.html">
+    <img src="https://img.shields.io/badge/Try%20Live%20Test%20Page-1e293b?style=for-the-badge" alt="Try Live Test Page" />
+  </a>
 </p>
 
 A fast, privacy-focused Tampermonkey userscript for **streamers and screen-sharers** that redacts personal information (emails, addresses, cities, zip codes, phone numbers, and custom phrases) across websites **without flashing** sensitive text on screen.
@@ -89,7 +93,7 @@ DDM/
 ├── examples/
 │   ├── config.example.txt         # Sample newline-separated word list
 │   ├── config.example.json        # Sample JSON array word list
-│   └── test-page.html             # Safe local test page with fake PII
+│   └── test-page.html             # Live test page with fake PII (GitHub Pages)
 ├── LICENSE                        # MIT License
 └── .gitignore                     # Keeps personal config files out of Git
 ```

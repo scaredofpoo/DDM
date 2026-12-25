@@ -162,7 +162,7 @@ Allowlisting a parent domain (like `example.com`) also covers subdomains (like `
 
 - [ ] Verify the Tampermonkey menu shows **`Saved Entries: N`** (with `N > 0`) or that presets are **ON**.
 - [ ] Confirm **no yellow "0 rules active" warning pill** is visible at the bottom-right.
-- [ ] Test safely using [`examples/test-page.html`](./examples/test-page.html) (all fake data) before opening real accounts on stream.
+- [ ] Test safely using the **[live test page](https://scaredofpoo.github.io/DDM/examples/test-page.html)** (or local [`examples/test-page.html`](./examples/test-page.html)) before opening real accounts on stream.
 - [ ] Keep **browser autofill disabled** on your streaming profile (scripts cannot hide native browser autofill dropdowns).
 - [ ] Watch out for **URLs / address bar** parameters when clicking links from emails or checkout pages.
 - [ ] Keep **`Alt + Shift + P`** (or the **Panic Blur** menu item) in mind for images, maps, and PDFs.
