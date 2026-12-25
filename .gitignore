@@ -11,3 +11,5 @@ redacted-words.json
 Thumbs.db
 .vscode/
 .idea/
+
+*.zip
