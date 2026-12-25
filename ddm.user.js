@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DontDoxMe (DDM) — Anti-Flash PII Redactor
 // @namespace    https://github.com/scaredofpoo/DDM
-// @version      2.4.2
+// @version      2.5
 // @description  Anti-flash PII redaction with persistent storage, cross-tab sync, regex presets, autofill/input blur, contenteditable safety, allowlist, self-check, and panic blur hotkey.
 // @author       scaredofpoo
 // @homepageURL  https://github.com/scaredofpoo/DDM
@@ -173,6 +173,9 @@
         if (existing) return;
 
         const css = `
+            html[data-ddm-loading="1"] body {
+                visibility: hidden !important;
+            }
             input[type="email" i],
             input[type="tel" i],
             input[autocomplete="email" i],
@@ -724,7 +727,7 @@
             .filter(([key]) => presets[key])
             .map(([, def]) => def.label.replace('Auto-Redact ', ''));
         const statusLines = [
-            `DDM v2.4.2 Self-Check`,
+            `DDM v2.5 Self-Check`,
             `──────────────────────────`,
             `Custom entries saved: ${getSavedWords().length}`,
             `Auto-redact presets: ${activePresets.length ? activePresets.join(', ') : 'None'}`,
@@ -825,10 +828,28 @@
         if (!isSiteAllowlisted()) checkInputField(e.target);
     }, true);
 
-    // Boot
+    // Anti-flash curtain: hides body briefly until the initial redaction/blur pass finishes
+    let curtainTimer = null;
+    function raiseCurtain() {
+        if (!document.documentElement || isSiteAllowlisted()) return;
+        document.documentElement.setAttribute('data-ddm-loading', '1');
+        if (curtainTimer) clearTimeout(curtainTimer);
+        // Failsafe: never leave a page hidden if DOMContentLoaded stalls
+        curtainTimer = setTimeout(lowerCurtain, 1500);
+    }
+
+    function lowerCurtain() {
+        if (curtainTimer) {
+            clearTimeout(curtainTimer);
+            curtainTimer = null;
+        }
+        if (document.documentElement) {
+            document.documentElement.removeAttribute('data-ddm-loading');
+        }
+    }
+
+    // Boot (protect DOM immediately before menu IPC calls)
     compilePatterns();
-    applySensitiveFieldCSS();
-    refreshMenu();
 
     function start() {
         if (!document.documentElement) {
@@ -843,13 +864,18 @@
         }
         applySensitiveFieldCSS();
         if (!isSiteAllowlisted()) {
+            if (document.readyState === 'loading') {
+                raiseCurtain();
+            }
             startObserving();
             walkAndCensor(document.documentElement);
+            sweepInputs(document);
         }
         updateEmptyWarningBanner();
     }
 
     start();
+    refreshMenu();
 
     document.addEventListener('DOMContentLoaded', () => {
         applySensitiveFieldCSS();
@@ -857,6 +883,7 @@
             walkAndCensor(document.documentElement);
             sweepInputs(document);
         }
+        lowerCurtain();
         updateEmptyWarningBanner();
     }, { once: true });
 
@@ -864,5 +891,14 @@
         if (!isSiteAllowlisted()) {
             sweepInputs(document);
         }
+        lowerCurtain();
     }, { once: true });
+
+    // Re-check if restored from browser back/forward cache
+    window.addEventListener('pageshow', (e) => {
+        if (e.persisted && !isSiteAllowlisted()) {
+            walkAndCensor(document.documentElement);
+            sweepInputs(document);
+        }
+    });
 })();

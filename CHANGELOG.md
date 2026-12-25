@@ -2,6 +2,13 @@
 
 All notable changes to **DontDoxMe (DDM)** are documented here.
 
+## [2.5] — 2026-12-25
+
+### Improved
+- **True Anti-Flash Curtain:** Briefly hides `<body>` (`visibility: hidden !important`) at `document-start` until the first `DOMContentLoaded` redaction + input-blur sweep completes (with a 1500ms safety timeout so pages can never stay hidden).
+- **Faster Boot Order:** Starts the observer, injects blur CSS, and runs the initial pass *before* registering Tampermonkey menu commands.
+- **Back/Forward Cache (`bfcache`) Support:** Re-checks text and input fields on `pageshow` when restored from browser history.
+
 ## [2.4.2] — 2026-12-25
 
 ### Fixed
