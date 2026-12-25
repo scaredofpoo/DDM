@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DDM Test Page (Fake PII Only)</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #00e5b0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem 3rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.75rem;
+    }
+    .subtitle {
+      margin: 0 0 1.5rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+    }
+    h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1rem;
+      color: var(--accent);
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    input, textarea, .editable {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b1220;
+      color: var(--text);
+      font: inherit;
+      margin-bottom: 0.65rem;
+    }
+    .editable {
+      min-height: 2.5rem;
+    }
+    button {
+      background: var(--accent);
+      color: #0b1220;
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    code {
+      background: #0b1220;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>DDM Local Test Page</h1>
+    <p class="subtitle">
+      Everything below is <strong>100% fake data</strong> matching <code>examples/config.example.txt</code>.
+      Import that file into Tampermonkey (and optionally enable presets) to verify redaction in 5 seconds.
+    </p>
+
+    <div class="grid">
+      <section>
+        <h2>1. Plain Text &amp; Presets</h2>
+        <p>City / Town: <strong>yourtown</strong> (also <strong>your city name</strong>)</p>
+        <p>Home Address: <strong>123 Main St, yourtown 12345</strong></p>
+        <p>Street Variation: <strong>123 Main Street</strong></p>
+        <p>Email (custom or preset): <strong>you@example.com</strong></p>
+        <p>Phone (custom or preset): <strong>(555) 123-4567</strong></p>
+        <p>IPv4 (preset only): <strong>203.0.113.42</strong></p>
+      </section>
+
+      <section>
+        <h2>2. Form Inputs &amp; Sensitive Field Blur</h2>
+        <label for="email">Email input (always blurred when Sensitive Field Blur is ON)</label>
+        <input id="email" type="email" value="you@example.com" />
+
+        <label for="addr">Text input (blurred because value matches word list)</label>
+        <input id="addr" type="text" value="123 Main St, yourtown 12345" />
+
+        <label for="notes">Textarea (blurred because value matches word list)</label>
+        <textarea id="notes" rows="2">Deliver to 123 Main Street in yourtown</textarea>
+      </section>
+
+      <section>
+        <h2>3. Contenteditable Editor</h2>
+        <div class="editable" contenteditable="true">Draft: Meet me near yourtown at 123 Main St</div>
+      </section>
+
+      <section>
+        <h2>4. Attributes &amp; Tooltips</h2>
+        <p title="Hover test: 123 Main St">Hover over this line to check the <code>title</code> tooltip.</p>
+        <input type="text" placeholder="Placeholder test: yourtown 12345" />
+      </section>
+
+      <section>
+        <h2>5. Dynamic Content &amp; Shadow DOM</h2>
+        <button id="inject-btn" type="button">Inject Fake PII Dynamically</button>
+        <div id="dynamic-slot" style="margin-top:0.65rem;"></div>
+        <div id="shadow-host" style="margin-top:0.65rem;"></div>
+      </section>
+
+      <section>
+        <h2>6. Panic Blur Hotkey</h2>
+        <p>Press <code>Alt + Shift + P</code> (or click <strong>Panic Blur</strong> in the Tampermonkey menu) to blur the entire page. Trigger again to clear.</p>
+      </section>
+    </div>
+
+    <footer>
+      DDM Test Page — built by scaredofpoo with AI assistance (Google Antigravity). All sample data is fake.
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('inject-btn').addEventListener('click', () => {
+      const p = document.createElement('p');
+      p.textContent = 'Injected: you@example.com — 123 Main St, yourtown 12345';
+      document.getElementById('dynamic-slot').appendChild(p);
+    });
+
+    const host = document.getElementById('shadow-host');
+    const shadow = host.attachShadow({ mode: 'open' });
+    const box = document.createElement('div');
+    box.style.cssText = 'padding:0.6rem 0.8rem;border:1px dashed #334155;border-radius:8px;background:#0b1220;';
+    box.textContent = 'Open Shadow DOM: yourtown — (555) 123-4567';
+    shadow.appendChild(box);
+  </script>
+</body>
+</html>

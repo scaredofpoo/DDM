@@ -2,6 +2,14 @@
 
 All notable changes to **DontDoxMe (DDM)** are documented here.
 
+## [2.4] — 2026-12-25
+
+### Added
+- **Merge vs. Replace on import:** Importing a file when rules are already saved prompts to **OK = Merge** (deduplicated) or **Cancel = Replace**.
+- **Custom regex lines (`re:`):** Lines prefixed with `re:` in `.txt`/`.json` imports are validated and compiled as custom regex rules; invalid patterns are safely skipped with a count warning (never printing the pattern).
+- **Safe local test page (`examples/test-page.html`):** Test plain text, presets, inputs, `contenteditable`, tooltips, dynamic JS injection, open Shadow DOM, and Panic Blur using 100% fake data.
+- **One-click "Install in Tampermonkey" button** at the top of `README.md`.
+
 ## [2.3] — 2026-12-25
 
 ### Added

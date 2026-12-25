@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DontDoxMe (DDM) — Anti-Flash PII Redactor
 // @namespace    https://github.com/scaredofpoo/DDM
-// @version      2.3
+// @version      2.4
 // @description  Anti-flash PII redaction with persistent storage, cross-tab sync, regex presets, autofill/input blur, contenteditable safety, allowlist, self-check, and panic blur hotkey.
 // @author       scaredofpoo
 // @homepageURL  https://github.com/scaredofpoo/DDM
@@ -118,13 +118,25 @@
             .map((w) => String(w).trim())
             .filter(Boolean)
             .sort((a, b) => b.length - a.length)
-            .map((word) => {
+            .reduce((acc, word) => {
+                if (word.startsWith('re:')) {
+                    const rawPattern = word.slice(3).trim();
+                    if (!rawPattern) return acc;
+                    try {
+                        new RegExp(rawPattern, 'i');
+                        acc.push(`(?:${rawPattern})`);
+                    } catch (_) {
+                        // Skip invalid custom regex so the rest of the rules stay active
+                    }
+                    return acc;
+                }
                 // Handle spaces, &nbsp;, double spaces, and line breaks between words
                 const escaped = escapeRegExp(word).replace(/\s+/g, '\\s+');
                 const prefix = /^\w/.test(word) ? '\\b' : '';
                 const suffix = /\w$/.test(word) ? '\\b' : '';
-                return `${prefix}${escaped}${suffix}`;
-            });
+                acc.push(`${prefix}${escaped}${suffix}`);
+                return acc;
+            }, []);
 
         for (const [key, def] of Object.entries(PRESET_DEFS)) {
             if (presets[key]) {
@@ -511,10 +523,53 @@
                         .map((line) => line.trim())
                         .filter((line) => line && !line.startsWith('#'));
                 }
+                let invalidRegexCount = 0;
+                const cleaned = words.filter((entry) => {
+                    if (!entry.startsWith('re:')) return true;
+                    const pat = entry.slice(3).trim();
+                    if (!pat) return false;
+                    try {
+                        new RegExp(pat, 'i');
+                        return true;
+                    } catch (_) {
+                        invalidRegexCount += 1;
+                        return false;
+                    }
+                });
+
+                const existing = getSavedWords();
+                let finalWords = cleaned;
+                let modeLabel = 'replaced list';
+
+                if (existing.length > 0) {
+                    const merge = confirm(
+                        `You already have ${existing.length} saved entries.\n\n` +
+                        `• Click OK to MERGE (keep existing + add new)\n` +
+                        `• Click Cancel to REPLACE the list`
+                    );
+                    if (merge) {
+                        const seen = new Set(existing.map((w) => String(w).trim().toLowerCase()));
+                        const merged = [...existing];
+                        for (const entry of cleaned) {
+                            const key = entry.toLowerCase();
+                            if (!seen.has(key)) {
+                                seen.add(key);
+                                merged.push(entry);
+                            }
+                        }
+                        finalWords = merged;
+                        modeLabel = 'merged with existing list';
+                    }
+                }
+
                 bannerDismissed = false;
-                GM_setValue(STORAGE_KEY, words);
+                GM_setValue(STORAGE_KEY, finalWords);
                 reapplyAll();
-                alert(`Imported ${words.length} redacted entries (synced to all tabs).`);
+
+                const invalidNote = invalidRegexCount > 0
+                    ? `\nSkipped ${invalidRegexCount} invalid re: regex line(s).`
+                    : '';
+                alert(`Saved ${finalWords.length} redacted entries (${modeLabel}, synced to all tabs).${invalidNote}`);
             };
             reader.readAsText(file);
         };
@@ -555,7 +610,7 @@
             .filter(([key]) => presets[key])
             .map(([, def]) => def.label.replace('Auto-Redact ', ''));
         const statusLines = [
-            `DDM v2.3 Self-Check`,
+            `DDM v2.4 Self-Check`,
             `──────────────────────────`,
             `Custom entries saved: ${getSavedWords().length}`,
             `Auto-redact presets: ${activePresets.length ? activePresets.join(', ') : 'None'}`,

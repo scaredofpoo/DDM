@@ -1,6 +1,6 @@
 # User Guide — DontDoxMe (DDM)
 
-This guide walks through installing, configuring, and safely using **DontDoxMe (DDM) v2.3** for live streaming or screen sharing.
+This guide walks through installing, configuring, and safely using **DontDoxMe (DDM) v2.4** for live streaming or screen sharing.
 
 ---
 
@@ -79,6 +79,7 @@ you@example.com
 - **Special characters are safe:** Emails (`john.doe+1@gmail.com`), periods (`St. Louis`), and phone punctuation (`+1 (555) 123-4567`) are automatically escaped.
 - **Spaces are flexible:** Multi-word phrases automatically match regular spaces, double spaces, `&nbsp;`, and line breaks.
 - **Comments are supported:** Lines starting with `#` in `.txt` files are automatically ignored when importing.
+- **Custom regex lines (`re:`):** Power users can prefix a line with `re:` to match a pattern (e.g., `re:APT\s*#?\d+`). Invalid regexes are safely skipped without breaking other rules.
 - **Watch out for short/common words:** Avoid adding very short strings (like `"12"` or `"St"`) on their own — they could redact unrelated text across every website.
 
 ---
@@ -97,7 +98,8 @@ Your word list is stored inside **Tampermonkey's extension storage**, completely
 2. Click the **Tampermonkey icon** in your browser toolbar.
 3. Click **Import Word List (.json / .txt)**.
 4. Select your `config.txt` or `config.json` file.
-5. You'll see a confirmation pop-up showing only the **number of imported entries** (never the actual text).
+5. If you already have saved entries, DDM asks whether to **OK = Merge** (keep existing + add new, skipping duplicates) or **Cancel = Replace** the list.
+6. You'll see a confirmation pop-up showing only the **number of saved entries** (never the actual text).
 
 ### To Export / Back Up
 
@@ -160,7 +162,7 @@ Allowlisting a parent domain (like `example.com`) also covers subdomains (like `
 
 - [ ] Verify the Tampermonkey menu shows **`Saved Entries: N`** (with `N > 0`) or that presets are **ON**.
 - [ ] Confirm **no yellow "0 rules active" warning pill** is visible at the bottom-right.
-- [ ] Test on a harmless page containing one of your dummy words (or your email settings page off-stream).
+- [ ] Test safely using [`examples/test-page.html`](./examples/test-page.html) (all fake data) before opening real accounts on stream.
 - [ ] Keep **browser autofill disabled** on your streaming profile (scripts cannot hide native browser autofill dropdowns).
 - [ ] Watch out for **URLs / address bar** parameters when clicking links from emails or checkout pages.
 - [ ] Keep **`Alt + Shift + P`** (or the **Panic Blur** menu item) in mind for images, maps, and PDFs.

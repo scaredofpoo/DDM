@@ -9,10 +9,16 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.3-blue" alt="Version 2.3" />
+  <img src="https://img.shields.io/badge/version-2.4-blue" alt="Version 2.4" />
   <img src="https://img.shields.io/badge/Tampermonkey-compatible-00485B" alt="Tampermonkey Compatible" />
   <img src="https://img.shields.io/badge/run--at-document--start-brightgreen" alt="Runs at document-start" />
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License" />
+</p>
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/scaredofpoo/DDM/main/ddm.user.js">
+    <img src="https://img.shields.io/badge/Install%20in%20Tampermonkey-00e5b0?style=for-the-badge&logo=tampermonkey&logoColor=09090b" alt="Install in Tampermonkey" />
+  </a>
 </p>
 
 A fast, privacy-focused Tampermonkey userscript for **streamers and screen-sharers** that redacts personal information (emails, addresses, cities, zip codes, phone numbers, and custom phrases) across websites **without flashing** sensitive text on screen.
@@ -26,7 +32,7 @@ A fast, privacy-focused Tampermonkey userscript for **streamers and screen-share
 | Feature | What it does |
 | :--- | :--- |
 | **Anti-flash (`document-start`)** | Redacts text, attributes, and nodes as the page builds via `MutationObserver` before paint. |
-| **Persistent external word list** | Import a `.txt` or `.json` file into Tampermonkey storage so **script updates never wipe your list**. |
+| **Persistent external word list** | Import a `.txt` or `.json` file into Tampermonkey storage (**merge or replace**), with `#` comments and optional `re:` custom regex lines. |
 | **Cross-tab live sync** | Importing words or toggling settings in one tab updates every other open tab immediately. |
 | **Smart regex matching** | Escapes special characters (`.`, `+`, `(`, `)`, `@`), matches longest phrases first, and handles `&nbsp;` / double spaces / line breaks. |
 | **Optional auto-redaction presets** | Toggle built-in rules for **emails**, **IPv4 addresses**, and **phone numbers** right from the menu. |
@@ -76,13 +82,14 @@ Click the **Tampermonkey toolbar icon** on any webpage to access all controls:
 DDM/
 ├── assets/
 │   └── logo.svg                   # DDM Lock Buddy logo
-├── ddm.user.js                    # Main Tampermonkey userscript (v2.3)
+├── ddm.user.js                    # Main Tampermonkey userscript (v2.4)
 ├── README.md                      # Project overview & quick start
 ├── USER_GUIDE.md                  # Full setup guide, tips, & troubleshooting
 ├── CHANGELOG.md                   # Release history
 ├── examples/
 │   ├── config.example.txt         # Sample newline-separated word list
-│   └── config.example.json        # Sample JSON array word list
+│   ├── config.example.json        # Sample JSON array word list
+│   └── test-page.html             # Safe local test page with fake PII
 ├── LICENSE                        # MIT License
 └── .gitignore                     # Keeps personal config files out of Git
 ```
