@@ -35,7 +35,7 @@ For maximum safety, consider creating a **dedicated streaming browser profile** 
 1. Install **[Tampermonkey](https://www.tampermonkey.net/)** for your browser (Chrome, Edge, Brave, Firefox, etc.).
    - On Chromium browsers (Chrome/Edge/Brave), make sure **Developer Mode** is enabled in `chrome://extensions` if Tampermonkey prompts you to enable userscript execution.
 2. Open the Tampermonkey dashboard → click **`+` (Create a new script)**.
-3. Delete the placeholder template and paste the entire contents of [`universal-pii-censor.user.js`](./universal-pii-censor.user.js).
+3. Delete the placeholder template and paste the entire contents of [`ddm.user.js`](./ddm.user.js).
 4. Press **`Ctrl + S`** (or `Cmd + S`) to save.
 5. Make sure the script toggle is **Enabled**.
 
@@ -128,7 +128,7 @@ Press **`Ctrl + Shift + B`** at any time to immediately blur the entire webpage 
 
 Use this whenever something appears that text redaction **cannot** catch — like a Google Map, shipping label PDF, screenshot/image, or unexpected popup.
 
-> **Note for Chrome/Edge users:** `Ctrl + Shift + B` is also the default shortcut to toggle the bookmarks bar. In this script, the key handler calls `preventDefault()` on regular web pages, so it triggers Panic Blur there — if you prefer a different hotkey, change `e.code === 'KeyB'` near the bottom of `universal-pii-censor.user.js`.
+> **Note for Chrome/Edge users:** `Ctrl + Shift + B` is also the default shortcut to toggle the bookmarks bar. In this script, the key handler calls `preventDefault()` on regular web pages, so it triggers Panic Blur there — if you prefer a different hotkey, change `e.code === 'KeyB'` near the bottom of `ddm.user.js`.
 
 ---
 
