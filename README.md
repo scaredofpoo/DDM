@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.5-blue" alt="Version 2.5" />
+  <img src="https://img.shields.io/badge/version-2.5.1-blue" alt="Version 2.5.1" />
   <img src="https://img.shields.io/badge/Tampermonkey-compatible-00485B" alt="Tampermonkey Compatible" />
   <img src="https://img.shields.io/badge/run--at-document--start-brightgreen" alt="Runs at document-start" />
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License" />
@@ -73,7 +73,7 @@ Click the **Tampermonkey toolbar icon** on any webpage to access all controls:
 - **Saved Entries: N** — Shows how many custom entries are stored (never reveals them).
 - **Replacement Style** — Toggle between `[REDACTED]` and `████ Blocks`.
 - **Sensitive Field Blur** — Toggle automatic CSS blurring of `email`/`tel`/address/autofill inputs.
-- **Auto-Redact Emails / IPv4 / Phones** — Optional built-in regex presets (all `OFF` by default).
+- **Auto-Redact Emails / IPv4 / Phones** — Optional built-in regex presets (**IPv4** is `ON` by default; Emails and Phones start `OFF`).
 - **Allowlist \<domain\>** — Exclude or re-enable the current site.
 - **Panic Blur [Alt+Shift+P]** — Toggle a full-viewport blur overlay (also bound to `Alt + Shift + P`).
 - **Run Self-Check** — Stream-safe status dialog confirming rule count, presets, allowlist state, and observer status.

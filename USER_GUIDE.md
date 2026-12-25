@@ -138,7 +138,7 @@ Use this whenever something appears that text redaction **cannot** catch — lik
 
 ## Built-in Presets & When to Use Them
 
-All three presets start **OFF** so they don't unexpectedly alter normal browsing on first install:
+**Auto-Redact IPv4** starts **ON** by default to help prevent accidental IP leaks on stream; **Emails** and **Phones** start **OFF** so they don't unexpectedly alter normal browsing on first install:
 
 - **Auto-Redact Emails** — Great to leave **ON** while streaming. Catches recovery emails and secondary accounts you forgot to list.
 - **Auto-Redact IPv4** — Great when opening router settings, game server dashboards, or speed tests. May occasionally redact 4-part software version numbers (e.g., `1.2.3.4`).

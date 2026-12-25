@@ -2,6 +2,11 @@
 
 All notable changes to **DontDoxMe (DDM)** are documented here.
 
+## [2.5.1] — 2026-12-25
+
+### Changed
+- **Auto-Redact IPv4 is now `ON` by default** (still toggleable from the Tampermonkey menu).
+
 ## [2.5] — 2026-12-25
 
 ### Improved
