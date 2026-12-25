@@ -2,6 +2,11 @@
 
 All notable changes to **DontDoxMe (DDM)** are documented here.
 
+## [2.4.2] — 2026-12-25
+
+### Fixed
+- **Reliable Import File Picker:** Replaced the detached `input.click()` call (which Chromium can block on repeat attempts after canceling) with an accessible in-page **Import Word List** dialog so the **Choose File** button always opens the file picker reliably.
+
 ## [2.4.1] — 2026-12-25
 
 ### Fixed

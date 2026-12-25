@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DontDoxMe (DDM) — Anti-Flash PII Redactor
 // @namespace    https://github.com/scaredofpoo/DDM
-// @version      2.4.1
+// @version      2.4.2
 // @description  Anti-flash PII redaction with persistent storage, cross-tab sync, regex presets, autofill/input blur, contenteditable safety, allowlist, self-check, and panic blur hotkey.
 // @author       scaredofpoo
 // @homepageURL  https://github.com/scaredofpoo/DDM
@@ -35,6 +35,7 @@
     const PANIC_OVERLAY_ID = 'pii-censor-panic-overlay';
     const EMPTY_BANNER_ID = 'pii-censor-empty-banner';
     const BLUR_STYLE_ID = 'pii-censor-blur-style';
+    const IMPORT_MODAL_ID = 'pii-censor-import-modal';
 
     const SKIP_SUBTREE_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT']);
     const REDACTED_ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
@@ -103,7 +104,11 @@
 
     function isOwnUI(node) {
         if (!node || node.nodeType !== Node.ELEMENT_NODE) return false;
-        return node.id === PANIC_OVERLAY_ID || node.id === EMPTY_BANNER_ID;
+        return (
+            node.id === PANIC_OVERLAY_ID ||
+            node.id === EMPTY_BANNER_ID ||
+            node.id === IMPORT_MODAL_ID
+        );
     }
 
     function formatReplacement(match) {
@@ -348,7 +353,12 @@
         const parent = node.parentElement;
         if (!parent) return;
         if (SKIP_SUBTREE_TAGS.has(parent.tagName) || parent.tagName === 'TEXTAREA') return;
-        if (parent.closest && (parent.closest(`#${EMPTY_BANNER_ID}`) || parent.closest(`#${PANIC_OVERLAY_ID}`))) {
+        if (
+            parent.closest &&
+            (parent.closest(`#${EMPTY_BANNER_ID}`) ||
+                parent.closest(`#${PANIC_OVERLAY_ID}`) ||
+                parent.closest(`#${IMPORT_MODAL_ID}`))
+        ) {
             return;
         }
         // Keep contenteditable drafts intact by blurring instead of rewriting text nodes
@@ -498,85 +508,186 @@
     }
 
     // Menu commands (safe for stream: never displays saved secret words)
-    function importWordFile() {
-        const input = document.createElement('input');
-        input.type = 'file';
-        input.accept = '.json,.txt';
-        input.onchange = () => {
-            const file = input.files && input.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                const raw = String(reader.result || '').trim();
-                let words = [];
-                if (file.name.toLowerCase().endsWith('.json')) {
-                    try {
-                        const parsed = JSON.parse(raw);
-                        if (!Array.isArray(parsed)) {
-                            throw new Error('JSON must be an array of strings.');
-                        }
-                        words = parsed.map((w) => String(w).trim()).filter(Boolean);
-                    } catch (err) {
-                        alert('Could not parse JSON file: ' + err.message);
-                        return;
+    function processImportedFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            const raw = String(reader.result || '').trim();
+            let words = [];
+            if (file.name.toLowerCase().endsWith('.json')) {
+                try {
+                    const parsed = JSON.parse(raw);
+                    if (!Array.isArray(parsed)) {
+                        throw new Error('JSON must be an array of strings.');
                     }
-                } else {
-                    words = raw
-                        .split(/\r?\n/)
-                        .map((line) => line.trim())
-                        .filter((line) => line && !line.startsWith('#'));
+                    words = parsed.map((w) => String(w).trim()).filter(Boolean);
+                } catch (err) {
+                    alert('Could not parse JSON file: ' + err.message);
+                    return;
                 }
-                let invalidRegexCount = 0;
-                const cleaned = words.filter((entry) => {
-                    if (!entry.startsWith('re:')) return true;
-                    const pat = entry.slice(3).trim();
-                    if (!pat) return false;
-                    try {
-                        new RegExp(pat, 'i');
-                        return true;
-                    } catch (_) {
-                        invalidRegexCount += 1;
-                        return false;
-                    }
-                });
-
-                const existing = getSavedWords();
-                let finalWords = cleaned;
-                let modeLabel = 'replaced list';
-
-                if (existing.length > 0) {
-                    const merge = confirm(
-                        `You already have ${existing.length} saved entries.\n\n` +
-                        `• Click OK to MERGE (keep existing + add new)\n` +
-                        `• Click Cancel to REPLACE the list`
-                    );
-                    if (merge) {
-                        const seen = new Set(existing.map((w) => String(w).trim().toLowerCase()));
-                        const merged = [...existing];
-                        for (const entry of cleaned) {
-                            const key = entry.toLowerCase();
-                            if (!seen.has(key)) {
-                                seen.add(key);
-                                merged.push(entry);
-                            }
-                        }
-                        finalWords = merged;
-                        modeLabel = 'merged with existing list';
-                    }
+            } else {
+                words = raw
+                    .split(/\r?\n/)
+                    .map((line) => line.trim())
+                    .filter((line) => line && !line.startsWith('#'));
+            }
+            let invalidRegexCount = 0;
+            const cleaned = words.filter((entry) => {
+                if (!entry.startsWith('re:')) return true;
+                const pat = entry.slice(3).trim();
+                if (!pat) return false;
+                try {
+                    new RegExp(pat, 'i');
+                    return true;
+                } catch (_) {
+                    invalidRegexCount += 1;
+                    return false;
                 }
+            });
 
-                bannerDismissed = false;
-                GM_setValue(STORAGE_KEY, finalWords);
-                reapplyAll();
+            const existing = getSavedWords();
+            let finalWords = cleaned;
+            let modeLabel = 'replaced list';
 
-                const invalidNote = invalidRegexCount > 0
-                    ? `\nSkipped ${invalidRegexCount} invalid re: regex line(s).`
-                    : '';
-                alert(`Saved ${finalWords.length} redacted entries (${modeLabel}, synced to all tabs).${invalidNote}`);
-            };
-            reader.readAsText(file);
+            if (existing.length > 0) {
+                const merge = confirm(
+                    `You already have ${existing.length} saved entries.\n\n` +
+                    `• Click OK to MERGE (keep existing + add new)\n` +
+                    `• Click Cancel to REPLACE the list`
+                );
+                if (merge) {
+                    const seen = new Set(existing.map((w) => String(w).trim().toLowerCase()));
+                    const merged = [...existing];
+                    for (const entry of cleaned) {
+                        const key = entry.toLowerCase();
+                        if (!seen.has(key)) {
+                            seen.add(key);
+                            merged.push(entry);
+                        }
+                    }
+                    finalWords = merged;
+                    modeLabel = 'merged with existing list';
+                }
+            }
+
+            bannerDismissed = false;
+            GM_setValue(STORAGE_KEY, finalWords);
+            reapplyAll();
+
+            const invalidNote = invalidRegexCount > 0
+                ? `\nSkipped ${invalidRegexCount} invalid re: regex line(s).`
+                : '';
+            alert(`Saved ${finalWords.length} redacted entries (${modeLabel}, synced to all tabs).${invalidNote}`);
         };
-        input.click();
+        reader.readAsText(file);
+    }
+
+    function importWordFile() {
+        const existingModal = document.getElementById(IMPORT_MODAL_ID);
+        if (existingModal) existingModal.remove();
+        if (!document.body) return;
+
+        const backdrop = document.createElement('div');
+        backdrop.id = IMPORT_MODAL_ID;
+        backdrop.setAttribute('role', 'dialog');
+        backdrop.setAttribute('aria-modal', 'true');
+        backdrop.setAttribute('aria-label', 'DDM Import Word List');
+        backdrop.style.cssText = [
+            'position:fixed',
+            'inset:0',
+            'z-index:2147483647',
+            'background:rgba(9,9,11,0.72)',
+            'display:flex',
+            'align-items:center',
+            'justify-content:center',
+            'padding:16px',
+            'font:14px/1.45 system-ui,-apple-system,sans-serif'
+        ].join(';');
+
+        const card = document.createElement('div');
+        card.style.cssText = [
+            'width:100%',
+            'max-width:360px',
+            'background:#111827',
+            'color:#f1f5f9',
+            'border:1px solid #334155',
+            'border-radius:12px',
+            'padding:18px 20px',
+            'box-shadow:0 12px 32px rgba(0,0,0,0.55)',
+            'text-align:center'
+        ].join(';');
+
+        const title = document.createElement('div');
+        title.textContent = 'DDM — Import Word List';
+        title.style.cssText = 'font-weight:800;font-size:15px;margin-bottom:6px;color:#00e5b0;';
+
+        const desc = document.createElement('div');
+        desc.textContent = 'Choose a .txt (one phrase per line) or .json array file. Existing words are never displayed here.';
+        desc.style.cssText = 'font-size:12.5px;color:#94a3b8;margin-bottom:14px;';
+
+        const fileInput = document.createElement('input');
+        fileInput.type = 'file';
+        fileInput.accept = '.json,.txt';
+        fileInput.style.cssText = 'display:none;';
+
+        const close = () => {
+            document.removeEventListener('keydown', onKeyDown, true);
+            backdrop.remove();
+        };
+
+        const onKeyDown = (e) => {
+            if (e.key === 'Escape') close();
+        };
+
+        fileInput.addEventListener('change', () => {
+            const file = fileInput.files && fileInput.files[0];
+            close();
+            processImportedFile(file);
+        });
+
+        const btnRow = document.createElement('div');
+        btnRow.style.cssText = 'display:flex;gap:8px;justify-content:center;';
+
+        const chooseBtn = document.createElement('button');
+        chooseBtn.type = 'button';
+        chooseBtn.textContent = 'Choose File';
+        chooseBtn.style.cssText = [
+            'background:#00e5b0',
+            'color:#09090b',
+            'border:none',
+            'border-radius:8px',
+            'padding:8px 14px',
+            'font-weight:700',
+            'font-size:13px',
+            'cursor:pointer'
+        ].join(';');
+        chooseBtn.addEventListener('click', () => fileInput.click());
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.textContent = 'Cancel';
+        cancelBtn.style.cssText = [
+            'background:transparent',
+            'color:#cbd5e1',
+            'border:1px solid #475569',
+            'border-radius:8px',
+            'padding:8px 14px',
+            'font-weight:600',
+            'font-size:13px',
+            'cursor:pointer'
+        ].join(';');
+        cancelBtn.addEventListener('click', close);
+
+        backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) close();
+        });
+        document.addEventListener('keydown', onKeyDown, true);
+
+        btnRow.append(chooseBtn, cancelBtn);
+        card.append(title, desc, fileInput, btnRow);
+        backdrop.appendChild(card);
+        document.body.appendChild(backdrop);
+        chooseBtn.focus();
     }
 
     function exportWordFile() {
@@ -613,7 +724,7 @@
             .filter(([key]) => presets[key])
             .map(([, def]) => def.label.replace('Auto-Redact ', ''));
         const statusLines = [
-            `DDM v2.4.1 Self-Check`,
+            `DDM v2.4.2 Self-Check`,
             `──────────────────────────`,
             `Custom entries saved: ${getSavedWords().length}`,
             `Auto-redact presets: ${activePresets.length ? activePresets.join(', ') : 'None'}`,
