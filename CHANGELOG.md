@@ -2,6 +2,11 @@
 
 All notable changes to **DontDoxMe (DDM)** are documented here.
 
+## [2.5.2] — 2026-12-25
+
+### Added
+- **Injection timing diagnostic in Self-Check:** Displays `Injected at: <readyState> (<ms>)` so you can verify whether Tampermonkey injected the script at `loading` (true `document-start`) or late (`interactive` / `complete`).
+
 ## [2.5.1] — 2026-12-25
 
 ### Changed

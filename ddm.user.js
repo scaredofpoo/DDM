@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DontDoxMe (DDM) — Anti-Flash PII Redactor
 // @namespace    https://github.com/scaredofpoo/DDM
-// @version      2.5.1
+// @version      2.5.2
 // @description  Anti-flash PII redaction with persistent storage, cross-tab sync, regex presets, autofill/input blur, contenteditable safety, allowlist, self-check, and panic blur hotkey.
 // @author       scaredofpoo
 // @homepageURL  https://github.com/scaredofpoo/DDM
@@ -22,6 +22,9 @@
 
 (function () {
     'use strict';
+
+    const BOOT_READY_STATE = document.readyState;
+    const BOOT_TIMING_MS = typeof performance !== 'undefined' ? Math.round(performance.now()) : null;
 
     // Storage keys (kept separate from script code so updates preserve your data)
     const STORAGE_KEY = 'pii_censor_words_v1';
@@ -727,8 +730,9 @@
             .filter(([key]) => presets[key])
             .map(([, def]) => def.label.replace('Auto-Redact ', ''));
         const statusLines = [
-            `DDM v2.5.1 Self-Check`,
+            `DDM v2.5.2 Self-Check`,
             `──────────────────────────`,
+            `Injected at: ${BOOT_READY_STATE}${BOOT_TIMING_MS !== null ? ` (${BOOT_TIMING_MS}ms)` : ''}`,
             `Custom entries saved: ${getSavedWords().length}`,
             `Auto-redact presets: ${activePresets.length ? activePresets.join(', ') : 'None'}`,
             `Replacement style: ${blockMode ? '████ Blocks' : '[REDACTED]'}`,

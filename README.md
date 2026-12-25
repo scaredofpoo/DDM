@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.5.1-blue" alt="Version 2.5.1" />
+  <img src="https://img.shields.io/badge/version-2.5.2-blue" alt="Version 2.5.2" />
   <img src="https://img.shields.io/badge/Tampermonkey-compatible-00485B" alt="Tampermonkey Compatible" />
   <img src="https://img.shields.io/badge/run--at-document--start-brightgreen" alt="Runs at document-start" />
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License" />
