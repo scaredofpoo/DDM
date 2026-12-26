@@ -16,6 +16,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/scaredofpoo/DDM/releases/latest/download/ddm-firefox.xpi">
+    <img src="https://img.shields.io/badge/Install%20for%20Firefox%20(.xpi)-FF7139?style=for-the-badge&logo=firefox&logoColor=white" alt="Install for Firefox (.xpi)" />
+  </a>
+  &nbsp;
   <a href="https://github.com/scaredofpoo/DDM/releases/latest/download/ddm-extension.zip">
     <img src="https://img.shields.io/badge/Download%20Extension%20(.zip)-00e5b0?style=for-the-badge" alt="Download Extension (.zip)" />
   </a>
@@ -55,7 +59,7 @@ A fast, privacy-focused **Chrome, Edge, Brave, and Firefox** extension for **str
 1. Download **[`ddm-extension.zip`](https://github.com/scaredofpoo/DDM/releases/latest/download/ddm-extension.zip)** and unzip it into a permanent folder (e.g. `ddm-extension`).
 2. Load it into your browser:
    - **Chrome / Edge / Brave:** Open `chrome://extensions` → enable **Developer mode** → click **Load unpacked** → select your unzipped folder.
-   - **Firefox (109+):** Open `about:debugging#/runtime/this-firefox` → click **Load Temporary Add-on...** → select `manifest.json`.
+   - **Firefox (140+):** Click **[Install for Firefox (`.xpi`)](https://github.com/scaredofpoo/DDM/releases/latest/download/ddm-firefox.xpi)** for a permanent signed install (no reset on restart!).
 3. Copy [`examples/config.example.txt`](./examples/config.example.txt) to `config.txt` and add your sensitive words/phrases (one per line).
 4. Click the **DDM toolbar icon → Import List** and select your file off-stream.
 5. Verify everything on the **[Live Test Page](https://scaredofpoo.github.io/DDM/examples/test-page.html)** (100% fake data).
